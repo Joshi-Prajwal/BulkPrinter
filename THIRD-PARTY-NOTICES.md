@@ -1,19 +1,19 @@
 # Third-party notices
 
-FolderToPaper itself is under the MIT licence (`LICENSE`; `FolderToPaper-MIT.txt` in the installed `licenses` folder).
+BulkPrinter itself is under the MIT licence (`LICENSE`; `BulkPrinter-MIT.txt` in the installed `licenses` folder).
 This file lists the parts made by others. Only MIT, BSD or Apache-2.0 dependencies are allowed. No GPL or AGPL.
 
 ## Shipped with the app
 
 | Package | Version | Licence | Used for |
 |---|---|---|---|
-| CommunityToolkit.Mvvm | 8.4.0 | MIT (c) .NET Foundation and Contributors | MVVM helpers in FolderToPaper.App |
+| CommunityToolkit.Mvvm | 8.4.0 | MIT (c) .NET Foundation and Contributors | MVVM helpers in BulkPrinter.App |
 | bblanchon.PDFium.Win32 | 159.0.8152 | Package: Apache-2.0 (Benoit Blanchon, github.com/bblanchon/pdfium-binaries). Contains pdfium.dll, see below | Reading PDFs now; printing PDFs from step 03 |
 
 The .NET 10 runtime and Windows Desktop runtime (WPF, System.Drawing.Common, System.Printing) are MIT, (c) .NET Foundation and Contributors.
 Pictures (step 08) are read with WPF's imaging classes, which use Windows Imaging Component, part of Windows: no new package.
 Word, Excel and PowerPoint files (step 08) are converted by the user's own Microsoft Office through late-bound COM: no
-Office interop assembly and no package is shipped; Office itself is not part of FolderToPaper.
+Office interop assembly and no package is shipped; Office itself is not part of BulkPrinter.
 
 ### What is inside pdfium.dll (native PDFium, Chromium build 8152, no V8/XFA)
 
@@ -47,7 +47,7 @@ Step 09: the full licence texts were taken from the official pdfium-binaries rel
 (github.com/bblanchon/pdfium-binaries, release chromium/8152, pdfium-win-x64.tgz: folder `licenses` and file `LICENSE`;
 its pdfium.dll has the same SHA-256 as the one in the NuGet package we ship,
 ba884cc5c6f2c3cd7c2ecca9dce36c2e341f78eb586abd691a2bbc017aa9871e). The NuGet package itself contains no licence texts.
-They are kept in `installer/licenses/` and installed as `licenses\` next to FolderToPaper.exe (MSI, EXE setup and portable
+They are kept in `installer/licenses/` and installed as `licenses\` next to BulkPrinter.exe (MSI, EXE setup and portable
 ZIP): pdfium.txt, abseil.txt, agg23.txt, dragonbox-Apache2-LLVM.txt, dragonbox-Boost.txt, fast_float.txt,
 freetype.txt, harfbuzz.txt, highway.txt, icu.txt, lcms.txt, libjpeg_turbo.ijg, libjpeg_turbo.md, libopenjpeg.txt,
 libpng.txt, llvm-libc.txt, simdutf.txt, zlib.txt, pdfium-binaries-build-scripts.txt (MIT, the build scripts),
@@ -58,29 +58,33 @@ package), WiX-Toolset-MS-RL.txt (see below). The .NET runtime's own notices are 
 
 | Part | Version | Licence | Where |
 |---|---|---|---|
-| WiX Toolset: WixUI dialogs and the WixUtil custom action DLL (WixShellExec: "Start FolderToPaper" on the last page) | 5.0.2 | MS-RL | inside the MSI |
+| WiX Toolset: WixUI dialogs and the WixUtil custom action DLL (WixShellExec: "Start BulkPrinter" on the last page) | 5.0.2 | MS-RL | inside the MSI |
 | WiX Toolset: Burn engine and the WiX standard bootstrapper application | 5.0.2 | MS-RL | inside the setup EXE |
 | WiX HyperlinkLarge theme and its texts, changed by us (no licence link, bigger text, plainer words) | 5.0.2 | MS-RL | installer/setup-exe/HyperlinkLargeTheme.xml and HyperlinkTheme.wxl, inside the setup EXE |
 
 The Microsoft Reciprocal License is permissive for our use: we ship the WiX parts unchanged (except the theme files,
 whose changed source is the XML itself, in this repository) and include the licence text (`licenses\WiX-Toolset-MS-RL.txt`,
 from github.com/wixtoolset/wix, tag v5.0.2). Its reciprocal part applies only to WiX's own files: their source is public
-at github.com/wixtoolset/wix (tag v5.0.2). It does not reach FolderToPaper's own code. WiX 6 and newer add the "Open Source
+at github.com/wixtoolset/wix (tag v5.0.2). It does not reach BulkPrinter's own code. WiX 6 and newer add the "Open Source
 Maintenance Fee" agreement for their binaries; we stay on 5.0.2 (see docs/DECISIONS.md).
 
 ## Artwork
 
-All FolderToPaper artwork (app icon, UI icons, empty-state pictures, installer pictures in branding/ and
-installer/assets/) is original work made for FolderToPaper.
+All BulkPrinter artwork (app icon, UI icons, empty-state pictures, installer pictures in branding/ and
+installer/assets/) is original work made for BulkPrinter.
+
+| Item | Licence | Used for |
+|---|---|---|
+| Inter font (Rasmus Andersson) | SIL Open Font License 1.1 | Only as text baked into the installer wizard pictures (installer/assets). The font file is not shipped and the app does not use it (the app uses Segoe UI). OFL allows this use; it is not a code dependency. |
 
 ## Development and tests only (not shipped to customers)
 
 | Package | Version | Licence | Used for |
 |---|---|---|---|
-| PDFsharp | 6.2.4 | MIT | tools/FolderToPaper.Tools: creating test PDFs. Do NOT upgrade: PDFsharp 6.5.0 is AGPL-3.0 |
+| PDFsharp | 6.2.4 | MIT | tools/BulkPrinter.Tools: creating test PDFs. Do NOT upgrade: PDFsharp 6.5.0 is AGPL-3.0 |
 | System.Security.Cryptography.Pkcs | 10.0.15 | MIT | Replaces the vulnerable 8.0.1 that PDFsharp pulls in |
 | WixToolset.Sdk, WixToolset.UI.wixext, WixToolset.Util.wixext, WixToolset.Bal.wixext | 5.0.2 | MS-RL | building the MSI and the setup EXE (parts end up inside them, see above) |
-| DocumentFormat.OpenXml | 3.3.0 | MIT (c) Microsoft | tools/FolderToPaper.Tools: writing the .docx, .xlsx and .pptx test files (step 08) |
+| DocumentFormat.OpenXml | 3.3.0 | MIT (c) Microsoft | tools/BulkPrinter.Tools: writing the .docx, .xlsx and .pptx test files (step 08) |
 | DocumentFormat.OpenXml.Framework | 3.3.0 | MIT (c) Microsoft | pulled in by DocumentFormat.OpenXml |
 | xunit | 2.9.3 | Apache-2.0 | tests |
 | xunit.runner.visualstudio | 3.1.4 | Apache-2.0 | tests |

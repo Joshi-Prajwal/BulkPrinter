@@ -19,7 +19,7 @@ def ico_frames(path):
 f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
 W, H = 1400, 1180
 sheet = Image.new("RGB", (W, H), "#FFFFFF"); d = ImageDraw.Draw(sheet)
-fr = ico_frames(os.path.join(ROOT, "branding/app-icon/FolderToPaper.ico"))
+fr = ico_frames(os.path.join(ROOT, "branding/app-icon/BulkPrinter.ico"))
 # icon sizes on 3 backgrounds
 for row, (bg, fg) in enumerate((("#F4F8FE", "#222"), ("#202020", "#EEE"), ("#000000", "#EEE"))):
     d.rectangle([0, row * 150, W, row * 150 + 150], fill=bg); x = 20

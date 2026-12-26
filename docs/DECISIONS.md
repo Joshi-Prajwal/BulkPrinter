@@ -1,6 +1,6 @@
 # Decisions already made
 
-The app was called BulkPrinter until version 0.9.0; decisions made before 2026-12-26 use the old name.
+The app is called BulkPrinter. Only version 0.10.0 (2026-12-26) had another name, FolderToPaper.
 
 Add new decisions at the bottom with the date and the reason.
 
@@ -199,3 +199,6 @@ Saved settings behaviour (step 06):
 | 2026-12-26: Open source under the MIT licence | Owner approved. Replaces "No open-source licence". It fits all the libraries we ship. |
 | 2026-12-26: The Inno Setup pictures (installer/assets/exe-setup) are deleted | Nothing used them (the setup EXE is made with WiX), and they showed the old name. |
 | 2026-12-26: GitHub Actions builds and tests every change; releases are still built by hand | The release build needs Microsoft Print to PDF, Office and a person who checks it. |
+| 2026-12-26: The name is BulkPrinter again, version 0.10.1 | Owner decision; replaces "New name FolderToPaper". The owner knows that another free program has the same name. The data folder is the one of 0.9.0 again, so old settings are kept. |
+| 2026-12-26: 0.10.1 is a normal release, not a pre-release | The owner wants the EXE and the MSI in the Releases box on the front page, and GitHub hides pre-releases there. README and release notes say what is not tested. |
+| 2026-12-26: 0.10.0 is withdrawn (private draft) | It has the wrong name; nobody had downloaded it. |

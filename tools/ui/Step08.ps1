@@ -1,13 +1,13 @@
-# Step 08 end-to-end with the REAL app (Microsoft Print to PDF into %TEMP%, FOLDERTOPAPER_DATA_DIR in %TEMP%).
+# Step 08 end-to-end with the REAL app (Microsoft Print to PDF into %TEMP%, BULKPRINTER_DATA_DIR in %TEMP%).
 #   -Scenario pictures   : 12 pictures + 5 PDFs. Unticked boxes list the PDFs only; tick pictures, check order and columns,
 #                          print, check every output's pages and order, report Type column.
-#   -Scenario fakeoffice : FOLDERTOPAPER_FAKE_OFFICE=none -> Office box disabled with its reason;
+#   -Scenario fakeoffice : BULKPRINTER_FAKE_OFFICE=none -> Office box disabled with its reason;
 #                          =present -> a mixed folder prints and Office files show "Preparing...".
 #   -Scenario realoffice : 6 Office files with the real Microsoft Office (Word, Excel, PowerPoint must be closed).
 #   -Scenario kill       : force-kill while (pretend) Office prepares a file, restart: the file is Waiting, not Check the printer.
 #   -Scenario shots      : screenshots (step 1 card, mixed list, Office disabled, "Word is open" message, Preparing).
 param([ValidateSet('pictures', 'fakeoffice', 'realoffice', 'kill', 'shots')][string]$Scenario, [string]$Theme = 'Light',
-      [string]$TextSize = 'Normal', [int]$Width = 0, [int]$Height = 0, [string]$Shots = (Join-Path $env:TEMP 'FolderToPaper\e2e\shots08'))
+      [string]$TextSize = 'Normal', [int]$Width = 0, [int]$Height = 0, [string]$Shots = (Join-Path $env:TEMP 'BulkPrinter\e2e\shots08'))
 . "$PSScriptRoot\UiAutomation.ps1"
 $pdf = 'Microsoft Print to PDF'
 $PicturesBox = 'Also print pictures (JPG, PNG, TIFF, BMP, GIF)'
@@ -79,7 +79,7 @@ switch ($Scenario) {
                   [pscustomobject]@{ Name = 'file-05-1p.pptx'; Pages = 1 }, [pscustomobject]@{ Name = 'file-06.pdf'; Pages = 1 })
 
     $data = Fresh 'data08none'
-    $p = Start-App $data @{ Theme = $Theme; PrinterName = $pdf; LastFolder = $in; IncludeOffice = $true } -Env @{ FOLDERTOPAPER_FAKE_OFFICE = 'none' }
+    $p = Start-App $data @{ Theme = $Theme; PrinterName = $pdf; LastFolder = $in; IncludeOffice = $true } -Env @{ BULKPRINTER_FAKE_OFFICE = 'none' }
     try {
         $root = Root $p
         $box = Box $root $OfficeBox
@@ -89,7 +89,7 @@ switch ($Scenario) {
     } finally { Close-App $p }
 
     $out = Fresh 'out08off'; $data = Fresh 'data08off'
-    $p = Start-App $data @{ Theme = $Theme; PrinterName = $pdf; LastFolder = $in; PdfOutputFolder = $out } -Env @{ FOLDERTOPAPER_FAKE_OFFICE = 'present' }
+    $p = Start-App $data @{ Theme = $Theme; PrinterName = $pdf; LastFolder = $in; PdfOutputFolder = $out } -Env @{ BULKPRINTER_FAKE_OFFICE = 'present' }
     try {
         $root = Root $p
         Invoke (NameLike $root 'Open last folder*'); Start-Sleep 2
@@ -107,7 +107,7 @@ switch ($Scenario) {
         Check-Outputs $expected $out
         Report-Types $data
     } finally { Close-App $p }
-    "TEMP PDFS LEFT: $(@(Get-ChildItem (Join-Path $env:TEMP 'FolderToPaper\convert') -Filter 'bp-*.pdf' -ErrorAction SilentlyContinue).Count)"
+    "TEMP PDFS LEFT: $(@(Get-ChildItem (Join-Path $env:TEMP 'BulkPrinter\convert') -Filter 'bp-*.pdf' -ErrorAction SilentlyContinue).Count)"
 }
 'realoffice' {
     if (OfficeRunning) { throw 'Word, Excel or PowerPoint is open; close them first.' }
@@ -146,7 +146,7 @@ switch ($Scenario) {
     Copy-Item (Join-Path $Work 'in08kill-pdf\doc-03-1p.pdf') (Join-Path $in 'file-04.pdf')
     'x' | Set-Content (Join-Path $in 'file-05-2p.docx')
     $out = Fresh 'out08kill'; $data = Fresh 'data08kill'
-    $envs = @{ FOLDERTOPAPER_FAKE_OFFICE = 'present' }
+    $envs = @{ BULKPRINTER_FAKE_OFFICE = 'present' }
     $p = Start-App $data @{ Theme = $Theme; PrinterName = $pdf; LastFolder = $in; PdfOutputFolder = $out; IncludeOffice = $true } -Env $envs
     $root = Root $p
     Invoke (NameLike $root 'Open last folder*'); Start-Sleep 2
@@ -158,7 +158,7 @@ switch ($Scenario) {
     $p = Start-App $data $null -Env $envs
     try {
         $root = Root $p
-        "RECOVERY: $((NameLike $root 'FolderToPaper closed while printing*' 20000).Current.Name)"
+        "RECOVERY: $((NameLike $root 'BulkPrinter closed while printing*' 20000).Current.Name)"
         "NEEDS CHECKING SHOWN: $(@(All $root | Where-Object { $_.Current.Name -like 'Check the printer for this file*' }).Count)"
         Invoke (NameLike $root 'Continue with the*'); Start-Sleep 3
         @(List-Rows $root) | ForEach-Object { "  ROW: $_" }
@@ -177,7 +177,7 @@ switch ($Scenario) {
 
     # Office not on this PC: the box is off with its reason.
     $data = Fresh "data08s-none-$tag"
-    $p = Start-App $data ($base + @{ IncludePictures = $true }) -Env @{ FOLDERTOPAPER_FAKE_OFFICE = 'none' }
+    $p = Start-App $data ($base + @{ IncludePictures = $true }) -Env @{ BULKPRINTER_FAKE_OFFICE = 'none' }
     try {
         if ($Width) { Size-Window $p $Width $Height }
         $root = Root $p
@@ -187,7 +187,7 @@ switch ($Scenario) {
 
     # Office present: both boxes ticked, the mixed list; then "Word is open".
     $data = Fresh "data08s-mixed-$tag"; $out = Fresh "out08s-$tag"
-    $p = Start-App $data ($base + @{ IncludePictures = $true; IncludeOffice = $true; PdfOutputFolder = $out }) -Env @{ FOLDERTOPAPER_FAKE_OFFICE = 'present'; FOLDERTOPAPER_FAKE_OFFICE_OPEN = 'Word' }
+    $p = Start-App $data ($base + @{ IncludePictures = $true; IncludeOffice = $true; PdfOutputFolder = $out }) -Env @{ BULKPRINTER_FAKE_OFFICE = 'present'; BULKPRINTER_FAKE_OFFICE_OPEN = 'Word' }
     try {
         if ($Width) { Size-Window $p $Width $Height }
         $root = Root $p
@@ -202,7 +202,7 @@ switch ($Scenario) {
 
     # Printing: an Office file shows "Preparing...".
     $data = Fresh "data08s-prep-$tag"; $out = Fresh "out08s-prep-$tag"
-    $p = Start-App $data ($base + @{ IncludePictures = $true; IncludeOffice = $true; PdfOutputFolder = $out }) -Env @{ FOLDERTOPAPER_FAKE_OFFICE = 'present' }
+    $p = Start-App $data ($base + @{ IncludePictures = $true; IncludeOffice = $true; PdfOutputFolder = $out }) -Env @{ BULKPRINTER_FAKE_OFFICE = 'present' }
     try {
         if ($Width) { Size-Window $p $Width $Height }
         $root = Root $p

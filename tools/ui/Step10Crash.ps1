@@ -38,7 +38,7 @@ foreach ($mode in $Modes) {
     $in = Join-Path $Work "in10crash"; if (-not (Test-Path $in)) { & $Tool make-pages $in '1,2,1,3,1,2,1,1' | Out-Null }
     $out = Join-Path $Work "out10crash-$mode"; Remove-Item -Recurse -Force $out -ErrorAction SilentlyContinue
     $data = Join-Path $Work "data10crash-$mode"; Remove-Item -Recurse -Force $data -ErrorAction SilentlyContinue
-    $p = Start-App $data @{ Theme = 'Light'; PrinterName = $pdf; LastFolder = $in; PdfOutputFolder = $out } -Env @{ FOLDERTOPAPER_INJECT_CRASH = "$($mode):3" }
+    $p = Start-App $data @{ Theme = 'Light'; PrinterName = $pdf; LastFolder = $in; PdfOutputFolder = $out } -Env @{ BULKPRINTER_INJECT_CRASH = "$($mode):3" }
     $root = Root $p
     Invoke (NameLike $root 'Open last folder*'); Start-Sleep 2
     Invoke (NameLike $root 'Print 8 files*'); Answer $p 'Print' | Out-Null
@@ -55,7 +55,7 @@ foreach ($mode in $Modes) {
     $p = Start-App $data $null
     try {
         $root = Root $p
-        "RECOVERY: $((NameLike $root 'FolderToPaper closed while printing*' 20000).Current.Name)"
+        "RECOVERY: $((NameLike $root 'BulkPrinter closed while printing*' 20000).Current.Name)"
         Invoke (NameLike $root 'Continue with the*'); Start-Sleep 3
         Invoke (NameLike $root 'Print * file*'); Answer $p 'Print' | Out-Null
         "SUMMARY: $((NameLike $root 'Done.*' 180000).Current.Name)"

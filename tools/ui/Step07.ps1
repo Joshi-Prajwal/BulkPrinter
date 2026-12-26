@@ -1,10 +1,10 @@
-# Step 07 end-to-end with the REAL app (Microsoft Print to PDF into %TEMP%, FOLDERTOPAPER_DATA_DIR in %TEMP%).
+# Step 07 end-to-end with the REAL app (Microsoft Print to PDF into %TEMP%, BULKPRINTER_DATA_DIR in %TEMP%).
 #   -Scenario printed : 10 files -> all Printed, report CSV/HTML match the outputs, History page, Open report;
 #                       then the same folder again (notice "10 ... already printed", Untick them), then one file touched (9).
 #   -Scenario kill    : force-kill mid-run, restart, recover, finish: the report holds the whole run once.
 #   -Scenario shots   : screenshots of the finished screen, History page, notice and help window.
 param([ValidateSet('printed', 'kill', 'shots')][string]$Scenario, [string]$Theme = 'Light', [string]$TextSize = 'Normal',
-      [int]$Width = 0, [int]$Height = 0, [string]$Shots = (Join-Path $env:TEMP 'FolderToPaper\e2e\shots07'))
+      [int]$Width = 0, [int]$Height = 0, [string]$Shots = (Join-Path $env:TEMP 'BulkPrinter\e2e\shots07'))
 . "$PSScriptRoot\UiAutomation.ps1"
 $pdf = 'Microsoft Print to PDF'
 New-Item -ItemType Directory -Force $Work, $Shots | Out-Null
@@ -84,7 +84,7 @@ switch ($Scenario) {
     $p = Start-App $data $null
     try {
         $root = Root $p
-        "RECOVERY: $((NameLike $root 'FolderToPaper closed while printing*' 20000).Current.Name)"
+        "RECOVERY: $((NameLike $root 'BulkPrinter closed while printing*' 20000).Current.Name)"
         Invoke (NameLike $root 'Continue with the*'); Start-Sleep 3
         Invoke (NameLike $root 'Print * file*'); "CONFIRM: $(Answer $p 'Print')"
         "SUMMARY: $(Done-Text $root)"

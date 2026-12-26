@@ -1,6 +1,6 @@
 # Status log
 
-The app was called BulkPrinter until version 0.9.0; older entries use the old name.
+The app is called BulkPrinter. Only version 0.10.0 (2026-12-26) had another name, FolderToPaper.
 
 Claude Code: add one entry per finished step, newest at the top. Use this exact shape.
 

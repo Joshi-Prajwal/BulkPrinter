@@ -15,9 +15,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: FolderToPaper version
+      label: BulkPrinter version
       description: It is shown on the Printers page.
-      placeholder: 0.10.0
+      placeholder: 0.10.1
     validations:
       required: true
   - type: dropdown

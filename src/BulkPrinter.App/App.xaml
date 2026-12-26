@@ -1,0 +1,22 @@
+<Application x:Class="BulkPrinter.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <!-- The theme service inserts Light.xaml or Dark.xaml in front of this. -->
+        <ResourceDictionary Source="Themes/Styles.xaml" />
+        <!-- UI icons (branding/ui-icons). They take the colour of the text around them. -->
+        <ResourceDictionary Source="Resources/Icons.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- An icon next to a word (never alone). Colour comes from the text around it. -->
+      <Style x:Key="InlineIcon" TargetType="ContentControl" BasedOn="{StaticResource IconHost}">
+        <Setter Property="Width" Value="{DynamicResource IconSize}" />
+        <Setter Property="Height" Value="{DynamicResource IconSize}" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

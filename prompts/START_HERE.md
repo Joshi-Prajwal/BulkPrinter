@@ -1,6 +1,6 @@
 # Paste this into Claude Code first
 
-You are building FolderToPaper, a Windows 10/11 desktop app that prints every PDF in a folder, one by one, automatically.
+You are building BulkPrinter, a Windows 10/11 desktop app that prints every PDF in a folder, one by one, automatically.
 
 Before writing any code:
 1. Read CLAUDE.md, then every file in docs/ (PRODUCT, ARCHITECTURE, UX, TEST_PLAN, DECISIONS, STATUS).

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WixLocalization Culture="en-US" xmlns="http://wixtoolset.org/schemas/v4/wxl">
-  <String Id="Downgrade" Value="A newer version of FolderToPaper is already installed." />
-  <String Id="Needs64Bit" Value="FolderToPaper needs 64-bit Windows 10 or Windows 11." />
-  <String Id="NeedsWindows10" Value="FolderToPaper needs Windows 10 (version 1607 or newer) or Windows 11. Please update Windows first." />
+  <String Id="Downgrade" Value="A newer version of BulkPrinter is already installed." />
+  <String Id="Needs64Bit" Value="BulkPrinter needs 64-bit Windows 10 or Windows 11." />
+  <String Id="NeedsWindows10" Value="BulkPrinter needs Windows 10 (version 1607 or newer) or Windows 11. Please update Windows first." />
   <String Id="BpInstall" Value="&amp;Install" />
-  <String Id="BpWelcomeTitle" Value="{\BP_Font_Big}Install FolderToPaper" />
-  <String Id="BpWelcomeText" Value="{\BP_Font_Text}Press Install to put FolderToPaper on this computer. It takes about a minute.&#13;&#10;&#13;&#10;You will find FolderToPaper in the Start menu and on the desktop." />
-  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}FolderToPaper is ready" />
-  <String Id="ExitDialogDescription" Value="FolderToPaper is installed. Press Finish to close this window." />
+  <String Id="BpWelcomeTitle" Value="{\BP_Font_Big}Install BulkPrinter" />
+  <String Id="BpWelcomeText" Value="{\BP_Font_Text}Press Install to put BulkPrinter on this computer. It takes about a minute.&#13;&#10;&#13;&#10;You will find BulkPrinter in the Start menu and on the desktop." />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}BulkPrinter is ready" />
+  <String Id="ExitDialogDescription" Value="BulkPrinter is installed. Press Finish to close this window." />
 </WixLocalization>

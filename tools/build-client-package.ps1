@@ -1,7 +1,7 @@
 # Builds the client delivery package from the release files in dist\ (tools\build-release.ps1 makes those):
-#   dist\client\FolderToPaper <version>\   README.pdf, README.txt, the three installers in numbered folders, Licences\,
+#   dist\client\BulkPrinter <version>\   README.pdf, README.txt, the three installers in numbered folders, Licences\,
 #                                        SHA256SUMS.txt
-#   dist\client\FolderToPaper-<version>-Client-Package.zip   the same folder, zipped
+#   dist\client\BulkPrinter-<version>-Client-Package.zip   the same folder, zipped
 # README.pdf is made from release\README-source.html (pictures from release\screenshots, made by
 # tools\ui\ClientScreenshots.ps1) with Microsoft Edge headless; README.txt from release\README-source.txt.
 # Support details come from release\client-info.txt (never invented: empty values give one WARNING and a neutral line).
@@ -17,7 +17,7 @@ function Mb($bytes) { '{0:N1} MB' -f ($bytes / 1MB) }
 $version = ([xml](Get-Content (Join-Path $Repo 'Directory.Build.props') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 if (-not $version) { Fail 'No <Version> in Directory.Build.props.' }
 $dist = Join-Path $Repo 'dist'
-$names = @{ Exe = "FolderToPaper-$version-Setup.exe"; Msi = "FolderToPaper-$version-x64.msi"; Zip = "FolderToPaper-$version-portable-x64.zip" }
+$names = @{ Exe = "BulkPrinter-$version-Setup.exe"; Msi = "BulkPrinter-$version-x64.msi"; Zip = "BulkPrinter-$version-portable-x64.zip" }
 foreach ($n in $names.Values) { if (-not (Test-Path (Join-Path $dist $n))) { Fail "dist\$n is missing. Run tools\build-release.ps1 first." } }
 $manifestPath = Join-Path $dist 'release-manifest.json'
 if (-not (Test-Path $manifestPath)) { Fail 'dist\release-manifest.json is missing. Run tools\build-release.ps1 first.' }
@@ -51,9 +51,9 @@ foreach ($line in Get-Content $infoPath -Encoding UTF8) {
 $contact = @(@('SupportName', 'Name'), @('SupportPhone', 'Phone'), @('SupportEmail', 'Email') | Where-Object { $info[$_[0]] })
 function Html($s) { [System.Net.WebUtility]::HtmlEncode($s) }
 if ($contact.Count -eq 0) {
-    Write-Host 'WARNING: release\client-info.txt has no support details. The README says "Please contact the person who gave you FolderToPaper." Fill in SupportName, SupportPhone and SupportEmail and run this again before giving the package to a client.' -ForegroundColor Yellow
-    $supportHtml = '<p class="note"><b>Please contact the person who gave you FolderToPaper.</b></p>'
-    $supportText = 'Please contact the person who gave you FolderToPaper.'
+    Write-Host 'WARNING: release\client-info.txt has no support details. The README says "Please contact the person who gave you BulkPrinter." Fill in SupportName, SupportPhone and SupportEmail and run this again before giving the package to a client.' -ForegroundColor Yellow
+    $supportHtml = '<p class="note"><b>Please contact the person who gave you BulkPrinter.</b></p>'
+    $supportText = 'Please contact the person who gave you BulkPrinter.'
 } else {
     $supportHtml = '<table>' + (($contact | ForEach-Object { "<tr><th style=""width:30%"">$($_[1])</th><td>$(Html $info[$_[0]])</td></tr>" }) -join '') + '</table>'
     $supportText = ($contact | ForEach-Object { "$($_[1]): $($info[$_[0]])" }) -join "`r`n"
@@ -109,8 +109,8 @@ $text = ($text -replace "`r?`n", "`r`n")
 
 # 4. The package folder.
 $clientRoot = Join-Path $dist 'client'
-$folder = Join-Path $clientRoot "FolderToPaper $version"
-$zip = Join-Path $clientRoot "FolderToPaper-$version-Client-Package.zip"
+$folder = Join-Path $clientRoot "BulkPrinter $version"
+$zip = Join-Path $clientRoot "BulkPrinter-$version-Client-Package.zip"
 Remove-Item -Recurse -Force $folder -ErrorAction SilentlyContinue
 Remove-Item -Force $zip -ErrorAction SilentlyContinue
 $parts = @{ Exe = '1 - Install (recommended)'; Msi = '2 - For IT departments'; Zip = '3 - No-install version' }
@@ -133,13 +133,13 @@ foreach ($k in $names.Keys) {
     if ((Sha (Join-Path (Join-Path $folder $parts[$k]) $names[$k])) -ne (Sha (Join-Path $dist $names[$k]))) { Fail "The copy of $($names[$k]) differs from dist\." }
 }
 
-# 5. The ZIP (entries with forward slashes, the folder "FolderToPaper <version>" at the top).
+# 5. The ZIP (entries with forward slashes, the folder "BulkPrinter <version>" at the top).
 # (ZipFile.CreateFromDirectory in Windows PowerShell 5.1 writes backslashes, which the ZIP format does not allow.)
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach ($f in Get-ChildItem $folder -Recurse -File | Sort-Object FullName) {
-        $entry = "FolderToPaper $version/" + $f.FullName.Substring($folder.Length + 1).Replace('\', '/')
+        $entry = "BulkPrinter $version/" + $f.FullName.Substring($folder.Length + 1).Replace('\', '/')
         [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $f.FullName, $entry, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
     }
 } finally { $archive.Dispose() }

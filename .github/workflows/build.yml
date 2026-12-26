@@ -15,6 +15,6 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - run: dotnet build FolderToPaper.sln -warnaserror
-      - run: dotnet format FolderToPaper.sln --no-restore --verify-no-changes
-      - run: dotnet test FolderToPaper.sln --no-build
+      - run: dotnet build BulkPrinter.sln -warnaserror
+      - run: dotnet format BulkPrinter.sln --no-restore --verify-no-changes
+      - run: dotnet test BulkPrinter.sln --no-build

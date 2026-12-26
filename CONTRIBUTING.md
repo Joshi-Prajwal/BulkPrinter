@@ -1,9 +1,9 @@
-# Contributing to FolderToPaper
+# Contributing to BulkPrinter
 
 Thank you for helping. Bug reports, printer test results, documentation fixes and code are all welcome.
 
 ## The most useful help right now
-FolderToPaper has only been tested with "Microsoft Print to PDF". If you have a real printer, follow
+BulkPrinter has only been tested with "Microsoft Print to PDF". If you have a real printer, follow
 [the acceptance test](docs/OWNER-ACCEPTANCE-TEST.md) with a few pages and open a **Printer test result** issue, also
 when everything worked.
 
@@ -18,16 +18,16 @@ Security problems are different: see [SECURITY.md](SECURITY.md).
 2. Fork the repository and make a branch from `main`.
 3. Build and test. You need 64-bit Windows 10 or 11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
    ```powershell
-   dotnet build FolderToPaper.sln -warnaserror
-   dotnet test FolderToPaper.sln
-   dotnet format FolderToPaper.sln --verify-no-changes
+   dotnet build BulkPrinter.sln -warnaserror
+   dotnet test BulkPrinter.sln
+   dotnet format BulkPrinter.sln --verify-no-changes
    ```
    If you changed printing, also run `tools\run-tests.ps1 -Spooler`. It prints only to files, with "Microsoft Print to PDF".
 4. Open a pull request. Say what changed, why, and how you tested it. Say plainly what you did **not** test.
 
 To see the screens without a printer, use demo mode. It shows pretend printers and prints nothing:
 ```powershell
-$env:FOLDERTOPAPER_FAKE_PRINTERS = '1'; dotnet run --project src/FolderToPaper.App
+$env:BULKPRINTER_FAKE_PRINTERS = '1'; dotnet run --project src/BulkPrinter.App
 ```
 
 ## Rules that keep the app safe

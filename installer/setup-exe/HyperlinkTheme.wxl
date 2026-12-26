@@ -1,4 +1,4 @@
-﻿<!-- FolderToPaper: WiX v5.0.2 HyperlinkTheme.wxl with plainer words (MS-RL). -->
+﻿<!-- BulkPrinter: WiX v5.0.2 HyperlinkTheme.wxl with plainer words (MS-RL). -->
 <!-- Copyright (c) .NET Foundation and contributors. All rights reserved. Licensed under the Microsoft Reciprocal License. See LICENSE.TXT file in the project root for full license information. -->
 
 
@@ -7,8 +7,8 @@
   <String Id="Title" Value="[WixBundleName]" />
   <String Id="CheckingForUpdatesLabel" Value="Checking for updates" />
   <String Id="UpdateButton" Value="&amp;Update to version [WixStdBAUpdateAvailable]" />
-  <String Id="InstallHeader" Value="Install FolderToPaper" />
-  <String Id="InstallMessage" Value="Press Install to put FolderToPaper on this computer. It takes about a minute. You will find FolderToPaper in the Start menu and on the desktop." />
+  <String Id="InstallHeader" Value="Install BulkPrinter" />
+  <String Id="InstallMessage" Value="Press Install to put BulkPrinter on this computer. It takes about a minute. You will find BulkPrinter in the Start menu and on the desktop." />
   <String Id="InstallMessageOptions" Value="Setup will install [WixBundleName] on your computer. Click Install to continue, Options to set installation options, or Cancel to exit." />
   <String Id="InstallVersion" Value="Version [WixBundleVersion]" />
   <String Id="ConfirmCancelMessage" Value="Are you sure you want to cancel?" />
@@ -26,7 +26,7 @@
   <String Id="OptionsBrowseButton" Value="&amp;Browse" />
   <String Id="OptionsOkButton" Value="&amp;OK" />
   <String Id="OptionsCancelButton" Value="&amp;Cancel" />
-  <String Id="ProgressHeader" Value="Installing FolderToPaper..." />
+  <String Id="ProgressHeader" Value="Installing BulkPrinter..." />
   <String Id="ProgressLabel" Value="Processing:" />
   <String Id="OverallProgressPackageText" Value="Initializing..." />
   <String Id="ProgressCancelButton" Value="&amp;Cancel" />
@@ -36,13 +36,13 @@
   <String Id="ModifyCancelButton" Value="&amp;Cancel" />
   <String Id="SuccessHeader" Value="Setup Successful" />
   <String Id="SuccessCacheHeader" Value="Cache Successfully Completed" />
-  <String Id="SuccessInstallHeader" Value="FolderToPaper is ready" />
+  <String Id="SuccessInstallHeader" Value="BulkPrinter is ready" />
   <String Id="SuccessLayoutHeader" Value="Layout Successfully Completed" />
   <String Id="SuccessModifyHeader" Value="Modify Successfully Completed" />
   <String Id="SuccessRepairHeader" Value="Repair Successfully Completed" />
   <String Id="SuccessUninstallHeader" Value="Uninstall Successfully Completed" />
   <String Id="SuccessUnsafeUninstallHeader" Value="Uninstall Successfully Completed" />
-  <String Id="SuccessLaunchButton" Value="&amp;Start FolderToPaper" />
+  <String Id="SuccessLaunchButton" Value="&amp;Start BulkPrinter" />
   <String Id="SuccessRestartText" Value="You must restart your computer before you can use the software." />
   <String Id="SuccessUninstallRestartText" Value="You must restart your computer to complete the removal of the software." />
   <String Id="SuccessRestartButton" Value="&amp;Restart" />

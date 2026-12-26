@@ -1,10 +1,10 @@
-# Product definition: FolderToPaper
+# Product definition: BulkPrinter
 
 ## One sentence
 Choose a folder. Press Print. Every PDF prints, one by one, without opening anything.
 
 ## The main story (must work perfectly)
-Ravi has a folder with 500 PDFs. File 1 has 5 pages, file 2 has 20 pages, file 3 has 1 page, and so on. He opens FolderToPaper, chooses the folder, sees "500 files, 4,213 pages", picks his printer, presses Print, and leaves. Each file prints completely, in order. When he comes back he sees "498 sent, 2 problems" and can reprint just the 2.
+Ravi has a folder with 500 PDFs. File 1 has 5 pages, file 2 has 20 pages, file 3 has 1 page, and so on. He opens BulkPrinter, chooses the folder, sees "500 files, 4,213 pages", picks his printer, presses Print, and leaves. Each file prints completely, in order. When he comes back he sees "498 sent, 2 problems" and can reprint just the 2.
 
 ## Users
 - Office staff, shop owners, accountants, school and college staff, print shops.

@@ -1,6 +1,6 @@
 <Project>
   <!-- The owner may change this name; it is the Publisher in Add/Remove Programs and the MSI Manufacturer. -->
   <PropertyGroup>
-    <Manufacturer>FolderToPaper</Manufacturer>
+    <Manufacturer>BulkPrinter</Manufacturer>
   </PropertyGroup>
 </Project>

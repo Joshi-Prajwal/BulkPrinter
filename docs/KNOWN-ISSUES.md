@@ -1,13 +1,13 @@
-# Known issues, FolderToPaper 0.10.0
+# Known issues, BulkPrinter 0.10.1
 
 Things we know about and have not fixed (or cannot fix), in plain words. Each says what you would notice.
 
 ## Printing
 - **A damaged PDF that hangs PDFium while it is being drawn.** Reading files (the list) happens in a separate small
   program that is stopped after 10 seconds, so such a file only shows "Cannot open this file". Drawing the pages for the
-  printer happens inside FolderToPaper. The 2,054 damaged PDFs we tried that could still be opened all printed or failed
+  printer happens inside BulkPrinter. The 2,054 damaged PDFs we tried that could still be opened all printed or failed
   plainly (200 printed to Microsoft Print to PDF), but a file that opens and then hangs while drawing would stop the run
-  at that file. Stop now, or closing FolderToPaper, ends it; that file shows "Check the printer".
+  at that file. Stop now, or closing BulkPrinter, ends it; that file shows "Check the printer".
 - **"Printed" does not mean "paper came out".** It means Windows finished sending the file and the print job left the
   queue with no error. A printer can still jam afterwards. This is written in the help window and in every report.
 - **Microsoft Print to PDF and other "save as file" printers** show a file as Sent only for a moment.
@@ -18,7 +18,7 @@ Things we know about and have not fixed (or cannot fix), in plain words. Each sa
   and PowerPoint speaker notes are not printed (as Office prints by default).
 - A document that shows its own window when opened (for example asking for a write password) waits 2 minutes and then
   ends "Office took too long...". Our hidden Office program is then ended; yours is never touched.
-- If you start Word yourself while FolderToPaper's hidden Word is converting a file, Windows may connect you to that hidden
+- If you start Word yourself while BulkPrinter's hidden Word is converting a file, Windows may connect you to that hidden
   Word; it is closed when the run ends. Not seen in tests; avoid starting Office during a run.
 - Only Office 2024 was tested. Older Office (2016, 2019) should work the same way but is not tested.
 
@@ -34,15 +34,15 @@ Things we know about and have not fixed (or cannot fix), in plain words. Each sa
 - Network folders are not tested by us.
 
 ## Screen
-- **Windows high contrast**: FolderToPaper keeps its own light or dark colours instead of the high-contrast colours you chose.
+- **Windows high contrast**: BulkPrinter keeps its own light or dark colours instead of the high-contrast colours you chose.
   All its text has at least 4.5:1 contrast, icons and the focus ring 3:1, so everything stays readable, but it will not
   look like your other high-contrast windows.
 - When a very large folder (20,000 files) is first shown, the screen can pause for about a quarter of a second once.
 - **Memory while a program reads the screen through UI Automation.** Programs that read the whole window again and
-  again (some screen readers, test or automation tools) make FolderToPaper use more memory while they do it: about 3 MB a
+  again (some screen readers, test or automation tools) make BulkPrinter use more memory while they do it: about 3 MB a
   minute with a list of 1,000 files when the whole window is read every 2 seconds. It is given back within a few
   minutes after that program stops. Printing itself does not grow memory. Evidence (step 10, all on this PC):
-  - The print engine alone, 1,000 files to Microsoft Print to PDF (`FolderToPaper.Tools leak-probe print`): private memory
+  - The print engine alone, 1,000 files to Microsoft Print to PDF (`BulkPrinter.Tools leak-probe print`): private memory
     17.8 MB at 200 files, 18.7 MB at 1,000; managed 0.5 MB throughout. PDFium alone, 2,000 files: 15.4 MB flat.
   - The real app, 1,000 files, with nothing reading the screen while printing (`Step10Soak.ps1 run1000quiet`, twice):
     96.6 MB at 100 files and 96.5 MB at 1,000; then 93.7 MB and 99.1 MB (it swings between about 92 and 103 MB).
@@ -59,7 +59,7 @@ Things we know about and have not fixed (or cannot fix), in plain words. Each sa
   programs may be cautious with new unsigned programs.
 - Installing was only checked without installing (on the development PC); a real install, upgrade, repair and uninstall
   are in OWNER-ACCEPTANCE-TEST.md and in the Windows Sandbox scripts, which have not been run yet.
-- If FolderToPaper was installed with the setup EXE and a later version is installed with the MSI (or the other way round),
+- If BulkPrinter was installed with the setup EXE and a later version is installed with the MSI (or the other way round),
   Add/Remove Programs may show the old entry until it is removed by hand. Use the same kind of installer every time.
 
 ## Older Windows 10

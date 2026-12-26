@@ -32,7 +32,7 @@ A 60-year-old who has never used batch printing can print a folder correctly on 
 
 ```
 +---------------------------------------------------------------------------------------+
-| FolderToPaper                    Theme [Same as Windows v]  Text size [Normal v]  [Printers] |
+| BulkPrinter                    Theme [Same as Windows v]  Text size [Normal v]  [Printers] |
 +---------------------------------------------------------------------------------------+
 | (pause banner, only while the run waits for the user: text + big buttons)              |
 | +-------------------------------------------------------+  +------------------------+ |
@@ -60,11 +60,11 @@ A 60-year-old who has never used batch printing can print a folder correctly on 
 
 ### Step 3: print settings
 - Printer: drop-down of every installed printer, "Name (default), Ready" / "Offline" / "Needs attention" /
-  "Status unknown". Preselected: the last printer used in FolderToPaper, else the Windows default. The confirmation
+  "Status unknown". Preselected: the last printer used in BulkPrinter, else the Windows default. The confirmation
   always names the printer, so nothing ever prints to a printer the user did not see and confirm.
   Offline: "This printer is offline. Check that it is on and connected."
 - Copies: [-] [number] [+], 1 up to the printer's maximum (99 when the driver cannot make copies). If the printer
-  cannot make copies: "This printer cannot make copies by itself. FolderToPaper will send the pages again for each copy."
+  cannot make copies: "This printer cannot make copies by itself. BulkPrinter will send the pages again for each copy."
 - Sides: One side / Both sides, flip on long edge / Both sides, flip on short edge (only the ones the printer can do;
   otherwise "This printer prints on one side only.").
 - Colour: Colour / Black and white (Colour disabled with "This printer prints in black and white only.").
@@ -73,7 +73,7 @@ A 60-year-old who has never used batch printing can print a folder correctly on 
   the paper. Pages are never made bigger." / "Actual size" - "Pages print at their real size. Edges may be cut off if a
   page is bigger than the paper." If printing looks wrong: "Compatibility mode" - "Sends each page as a picture.
   Slower, but works with more printers."
-- Microsoft Print to PDF: "Save the PDFs in:" the folder, and [Choose folder]. Default Documents\FolderToPaper PDFs.
+- Microsoft Print to PDF: "Save the PDFs in:" the folder, and [Choose folder]. Default Documents\BulkPrinter PDFs.
   Each file is saved as <original name>.pdf, never overwriting ("invoice (2).pdf"). Any other virtual printer:
   "This printer may ask where to save every file." (allowed).
 - Print button: "Print 498 files (4,213 pages)" (ticked files only). When it cannot be pressed, one line above it says
@@ -91,8 +91,8 @@ settings... / Cancel. Import first shows a plain summary ("12 saved settings for
 Keep both (adds " (2)") / Replace / Skip / Cancel, and changes nothing before that. Messages next to the settings:
 "Saved.", "Renamed to 'Bills'.", "'Invoices' was deleted.", "'Invoices' is now used whenever you choose Canon.",
 "3 saved settings were exported.", "3 saved settings were imported.", "Your saved settings file could not be read.
-A copy was kept. Starting with no saved settings.", "FolderToPaper could not save your saved settings. The disk may be
-full or the folder may be read-only. They stay in use until you close FolderToPaper."
+A copy was kept. Starting with no saved settings.", "BulkPrinter could not save your saved settings. The disk may be
+full or the folder may be read-only. They stay in use until you close BulkPrinter."
 
 | Rule | Behaviour |
 |---|---|
@@ -123,12 +123,12 @@ While printing: choosing another folder, ticking, sorting, Printers and the prin
 its columns, updates live and keeps the file being printed in view ("Follow printing", ticked at the start; it turns off
 when the user scrolls the list).
 Taskbar: progress on the taskbar button; paused state while paused; error state when the run stopped or had problems.
-The window flashes once when the run pauses or ends while FolderToPaper is not in front.
+The window flashes once when the run pauses or ends while BulkPrinter is not in front.
 
 ### Pause banners (across the top, warning border and icon, big buttons)
-- Printer not available: "FolderToPaper cannot reach <printer>. Check that it is on and connected, then press Continue."
+- Printer not available: "BulkPrinter cannot reach <printer>. Check that it is on and connected, then press Continue."
   [Continue] [Stop]
-- Not sure it printed: "FolderToPaper is not sure that <file> was printed. Look at the printer."
+- Not sure it printed: "BulkPrinter is not sure that <file> was printed. Look at the printer."
   [Continue with the next file] [Print this file again] [Stop]. Print this file again asks once:
   "Print <file> again? Only do this if it did not come out of the printer." [Print it again] [Go back].
 - Needs attention (from the Windows queue): "<printer> needs attention: Out of paper. Fix it and printing will carry on
@@ -148,19 +148,19 @@ The saved report file comes in step 07.
 Task Manager) is handled by the recovery screen.
 
 ### Recovery screen (at start, before anything else)
-"Printing was interrupted" / "FolderToPaper closed while printing. 37 files were sent. 1 file needs checking.
+"Printing was interrupted" / "BulkPrinter closed while printing. 37 files were sent. 1 file needs checking.
 462 files are waiting." / "Check the printer for this file before printing it again: <name>." / "Continue shows the
 files again. Files that were sent are not printed again. A file that needs checking is not printed again unless you
 tick it. Nothing prints until you press Print."
 Buttons: [Continue with the 462 files] [Start over] [Close]. Continue shows the list (Sent and "Check the printer"
 files unticked) with the old settings; printing starts after the normal confirmation. Start over puts the old record
-aside and shows the empty main screen. Close closes FolderToPaper; the question comes again next time.
+aside and shows the empty main screen. Close closes BulkPrinter; the question comes again next time.
 
 ### Printed, Sent and the other words (step 07)
 **Printed** means: Windows finished sending this file to the printer and the print job left the queue with no error.
 It does NOT prove that paper came out (a printer can still jam or run out of paper after it has accepted the data).
-FolderToPaper never claims more than that, on screen or in reports. A file shows **Sent** only while its job is in the
-queue, or when the queue could not be read ("FolderToPaper could not confirm the printing. Files show Sent.", once).
+BulkPrinter never claims more than that, on screen or in reports. A file shows **Sent** only while its job is in the
+queue, or when the queue could not be read ("BulkPrinter could not confirm the printing. Files show Sent.", once).
 "What do these words mean?" (Help icon, next to the totals) opens the question window with one sentence per word:
 Waiting, Printing, Sent, Printed, Skipped, Failed, Check the printer, Cannot open this file, Needs a password, each with
 the same icon as in the list.
@@ -180,8 +180,8 @@ Sent (only when there are some), Failed, Check the printer and Waiting. Recovery
 
 ### Run report (step 07)
 Saved after every run that ends normally, after Stop, and after a resumed run (the earlier part of the run is
-included): Documents\FolderToPaper Reports\"2026-11-12 14-05 Canon office.html" and ".csv" (never overwritten:
-" (2)"). The finished screen has [Open report] and [Open reports folder]. If the report cannot be saved: "FolderToPaper
+included): Documents\BulkPrinter Reports\"2026-11-12 14-05 Canon office.html" and ".csv" (never overwritten:
+" (2)"). The finished screen has [Open report] and [Open reports folder]. If the report cannot be saved: "BulkPrinter
 could not save the report of this run. The printing itself was not affected." (once). The report shows the date and
 time, how long it took, the printer, the saved settings and their options, the totals and one row per file
 (number, file name, folder, pages, paper, status word with a symbol, the plain reason, time), plus the page counts the

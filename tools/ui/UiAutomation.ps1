@@ -1,6 +1,6 @@
-# Shared helpers for driving the REAL FolderToPaper app with Windows UI Automation (developer tool, never shipped).
-# Dot-source this file. Every script runs the app with FOLDERTOPAPER_DATA_DIR in %TEMP%, so the real
-# %APPDATA%\FolderToPaper is never touched, and prints only to Microsoft Print to PDF into %TEMP%.
+# Shared helpers for driving the REAL BulkPrinter app with Windows UI Automation (developer tool, never shipped).
+# Dot-source this file. Every script runs the app with BULKPRINTER_DATA_DIR in %TEMP%, so the real
+# %APPDATA%\BulkPrinter is never touched, and prints only to Microsoft Print to PDF into %TEMP%.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
 if (-not ('BpWin' -as [type])) {
@@ -18,17 +18,17 @@ public static class BpWin {
 }
 $A = [System.Windows.Automation.AutomationElement]; $T = [System.Windows.Automation.TreeScope]; $CT = [System.Windows.Automation.ControlType]
 $Repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$Exe = Join-Path $Repo 'src\FolderToPaper.App\bin\Debug\net10.0-windows\FolderToPaper.exe'
-$Tool = Join-Path $Repo 'tools\FolderToPaper.Tools\bin\Debug\net10.0-windows\FolderToPaper.Tools.exe'
-$Work = Join-Path $env:TEMP 'FolderToPaper\e2e'
+$Exe = Join-Path $Repo 'src\BulkPrinter.App\bin\Debug\net10.0-windows\BulkPrinter.exe'
+$Tool = Join-Path $Repo 'tools\BulkPrinter.Tools\bin\Debug\net10.0-windows\BulkPrinter.Tools.exe'
+$Work = Join-Path $env:TEMP 'BulkPrinter\e2e'
 
 function Start-App($DataDir, [hashtable]$Settings, [switch]$Fake, [hashtable]$Env) {
     New-Item -ItemType Directory -Force $DataDir | Out-Null
     if ($Settings) { $Settings | ConvertTo-Json | Set-Content (Join-Path $DataDir 'settings.json') -Encoding utf8 }
     $psi = New-Object System.Diagnostics.ProcessStartInfo $Exe
     $psi.UseShellExecute = $false
-    $psi.Environment['FOLDERTOPAPER_DATA_DIR'] = $DataDir
-    if ($Fake) { $psi.Environment['FOLDERTOPAPER_FAKE_PRINTERS'] = '1' }
+    $psi.Environment['BULKPRINTER_DATA_DIR'] = $DataDir
+    if ($Fake) { $psi.Environment['BULKPRINTER_FAKE_PRINTERS'] = '1' }
     if ($Env) { foreach ($k in $Env.Keys) { $psi.Environment[$k] = $Env[$k] } }
     $p = [System.Diagnostics.Process]::Start($psi)
     for ($i = 0; $i -lt 300 -and -not ($p.MainWindowHandle -ne 0 -and [BpWin]::IsWindowVisible($p.MainWindowHandle)); $i++) { Start-Sleep -Milliseconds 50; $p.Refresh() }
@@ -125,7 +125,7 @@ function Scroll-Top($root) {
     }
     Start-Sleep -Milliseconds 300
 }
-# Reads a FolderToPaper report CSV: the facts at the top and the file rows (from the header line on).
+# Reads a BulkPrinter report CSV: the facts at the top and the file rows (from the header line on).
 function Read-ReportCsv($path) {
     $lines = Get-Content $path -Encoding UTF8
     $header = [Array]::IndexOf($lines, ($lines | Where-Object { $_ -like 'Number,File name,*' } | Select-Object -First 1))

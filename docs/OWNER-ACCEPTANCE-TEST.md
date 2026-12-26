@@ -1,12 +1,12 @@
-# Owner acceptance test, FolderToPaper 0.10.0 (release candidate)
+# Owner acceptance test, BulkPrinter 0.10.1 (release candidate)
 
 One list, most important first. It gathers every manual and "NOT TESTED" item of steps 00 to 10 (docs/TEST_PLAN.md).
 For each item: do what it says, compare with "Good", tick the box, and write what you saw after **Result:** (date,
 printer or PC, and anything odd). If something is not good, write it down exactly (what you pressed, what the screen
-said) and keep the FolderToPaper logs: Printers page > **Open logs folder**, copy the folder.
+said) and keep the BulkPrinter logs: Printers page > **Open logs folder**, copy the folder.
 
-Before you start: install 0.10.0 with the setup EXE on the PC you use for printing (section 3 explains the screens), or
-unpack the portable ZIP. Have these ready: the test PDFs from `tools\FolderToPaper.Tools.exe make-fixtures` (pages-5,
+Before you start: install 0.10.1 with the setup EXE on the PC you use for printing (section 3 explains the screens), or
+unpack the portable ZIP. Have these ready: the test PDFs from `tools\BulkPrinter.Tools.exe make-fixtures` (pages-5,
 numbered-20, mixed-a4-then-a3, colour), a folder of 20 real PDFs, a few real Word, Excel and PowerPoint files, phone
 photos and a scanned multi-page TIFF.
 
@@ -42,7 +42,7 @@ Do every item on each printer you have.
       **Result:**
 - [ ] **Word, Excel, PowerPoint.** 20 mixed real files with "Also print Word, Excel and PowerPoint files": each shows
       "Printing, Preparing..." then prints complete, in list order; pages and paper appear in the list; slides fitted on the paper.
-      After the run and after closing: no WINWORD, EXCEL or POWERPNT in Task Manager; %TEMP%\FolderToPaper\convert empty.
+      After the run and after closing: no WINWORD, EXCEL or POWERPNT in Task Manager; %TEMP%\BulkPrinter\convert empty.
       **Result:**
 - [ ] **Saved settings.** On each printer make "Invoices" (2 copies, both sides, black and white) and "Letters" (1 copy,
       colour); make one the default; switch printers: each shows only its own. On a printer that cannot do both sides,
@@ -57,21 +57,21 @@ Do every item on each printer you have.
       paper. Fix it and printing will carry on by itself."; put paper back: it carries on; nothing printed twice.
       **Result:**
 - [ ] **Printer off.** Switch the printer off mid-run, and once right after Windows accepted a job. Write down what the
-      file shows (needs attention, "FolderToPaper cannot reach ...", or "Check the printer" after 30 minutes) and what came
+      file shows (needs attention, "BulkPrinter cannot reach ...", or "Check the printer" after 30 minutes) and what came
       out when the printer was on again. Nothing may print twice by itself.
       **Result:**
 - [ ] **USB cable / network cable** pulled mid-run: same notes.
       **Result:**
-- [ ] **Cancel in Windows.** Open the Windows print queue mid-run and cancel FolderToPaper's job there. Good: "A print job
+- [ ] **Cancel in Windows.** Open the Windows print queue mid-run and cancel BulkPrinter's job there. Good: "A print job
       was cancelled in Windows." banner; that file Failed with the plain reason; Continue goes on with the next.
       **Result:**
-- [ ] **Someone else's job** in the same queue during a run: FolderToPaper waits only for its own job.
+- [ ] **Someone else's job** in the same queue during a run: BulkPrinter waits only for its own job.
       **Result:**
 - [ ] **A file open in another program** (Acrobat, Word) when the run reaches it: tried 3 times, 3 s apart, then a plain message.
       **Result:**
 - [ ] **Closing during a run.** Close the window: "Printing is in progress." Keep printing goes on; Stop after this file and close stops cleanly.
       **Result:**
-- [ ] **Crash.** End FolderToPaper in Task Manager mid-run, start it again. Good: the recovery screen says how many were
+- [ ] **Crash.** End BulkPrinter in Task Manager mid-run, start it again. Good: the recovery screen says how many were
       printed or sent, which file needs checking, how many wait; Continue prints only the waiting ones.
       **Result:**
 - [ ] **Sleep.** Leave a run going with Windows set to sleep after 1 minute: the PC stays awake until the run ends, and
@@ -82,30 +82,30 @@ Do every item on each printer you have.
       **Result:**
 
 ## 3. Installing on a second PC (by MSI and by EXE)
-- [ ] **Setup EXE** on a PC that never had FolderToPaper: "Windows protected your PC" > More info > "Unknown publisher",
-      Run anyway > Yes. The window shows the logo, "Install FolderToPaper", only Install and Close; progress; "FolderToPaper is
-      ready" with Start FolderToPaper. Text readable, nothing cut off at 100 % and 200 % display scale.
+- [ ] **Setup EXE** on a PC that never had BulkPrinter: "Windows protected your PC" > More info > "Unknown publisher",
+      Run anyway > Yes. The window shows the logo, "Install BulkPrinter", only Install and Close; progress; "BulkPrinter is
+      ready" with Start BulkPrinter. Text readable, nothing cut off at 100 % and 200 % display scale.
       **Result:**
 - [ ] **MSI** on another PC (or after uninstalling): welcome picture with one Install button, progress, Finish with
-      "Start FolderToPaper" ticked; FolderToPaper starts (not as administrator).
+      "Start BulkPrinter" ticked; BulkPrinter starts (not as administrator).
       **Result:**
-- [ ] **Shortcuts and Add/Remove.** Desktop and Start menu "FolderToPaper" with the icon (sharp at 100/150/200 %, also on
-      the taskbar and in Alt+Tab). Settings > Apps: one "FolderToPaper", version 0.10.0, the publisher, the icon, Uninstall
+- [ ] **Shortcuts and Add/Remove.** Desktop and Start menu "BulkPrinter" with the icon (sharp at 100/150/200 %, also on
+      the taskbar and in Alt+Tab). Settings > Apps: one "BulkPrinter", version 0.10.1, the publisher, the icon, Uninstall
       (and Repair for the MSI).
       **Result:**
 - [ ] **First run.** The window opens within about 2 seconds. In a Command Prompt:
-      `"C:\Program Files\FolderToPaper\FolderToPaper.exe" --selftest` says OK.
+      `"C:\Program Files\BulkPrinter\BulkPrinter.exe" --selftest` says OK.
       **Result:**
-- [ ] **Upgrade.** Install an older build first, then 0.10.0: one entry, new version, settings and history kept. Then
-      try the older MSI again: "A newer version of FolderToPaper is already installed."
+- [ ] **Upgrade.** Install an older build first, then 0.10.1: one entry, new version, settings and history kept. Then
+      try the older MSI again: "A newer version of BulkPrinter is already installed."
       **Result:**
-- [ ] **Install while open / while printing.** The installer asks to close FolderToPaper; during a run FolderToPaper does
+- [ ] **Install while open / while printing.** The installer asks to close BulkPrinter; during a run BulkPrinter does
       not close and the run is not cut off.
       **Result:**
-- [ ] **Uninstall.** Program and shortcuts gone; %APPDATA%\FolderToPaper, Documents\FolderToPaper Reports and PDFs kept.
+- [ ] **Uninstall.** Program and shortcuts gone; %APPDATA%\BulkPrinter, Documents\BulkPrinter Reports and PDFs kept.
       **Result:**
-- [ ] **Silent install** as administrator: `msiexec /i FolderToPaper-0.10.0-x64.msi /qn /l*v install.log`, and
-      `FolderToPaper-0.10.0-Setup.exe /quiet /log setup.log`; then the same with /x and /uninstall.
+- [ ] **Silent install** as administrator: `msiexec /i BulkPrinter-0.10.1-x64.msi /qn /l*v install.log`, and
+      `BulkPrinter-0.10.1-Setup.exe /quiet /log setup.log`; then the same with /x and /uninstall.
       **Result:**
 - [ ] **Antivirus** on the customer PC (Defender and any other): none of the three files is blocked (if one is: docs/RELEASE.md).
       **Result:**
@@ -138,7 +138,7 @@ Do every item on each printer you have.
 - [ ] **Narrator** reads: each row "name, pages, paper, status", the tick boxes and the reason of the disabled one, the
       Print button, banners, the recovery text, "Printing file 37 of 498", the History rows, the help window.
       **Result:**
-- [ ] **Long run with Narrator on** (300+ files): in Task Manager, Details, note FolderToPaper's "Memory (private working
+- [ ] **Long run with Narrator on** (300+ files): in Task Manager, Details, note BulkPrinter's "Memory (private working
       set)" at the start and at the end. More than about 50 MB extra means the screen reader is holding memory (see
       docs/KNOWN-ISSUES.md, "Memory while a program reads the screen"); write the numbers here.
       **Result:**
@@ -147,7 +147,7 @@ Do every item on each printer you have.
 - [ ] **High contrast** (Settings > Accessibility > Contrast themes > Aquatic or Desert): all text readable, icons next
       to their words visible, focus visible (see docs/KNOWN-ISSUES.md: the app keeps its own colours).
       **Result:**
-- [ ] **Theme** "Same as Windows": change Windows app mode while FolderToPaper is open: it follows at once. Start it twice: one window comes to the front.
+- [ ] **Theme** "Same as Windows": change Windows app mode while BulkPrinter is open: it follows at once. Start it twice: one window comes to the front.
       **Result:**
 
 ## 7. Large real folders, network shares and OneDrive
@@ -163,6 +163,6 @@ Do every item on each printer you have.
       **Result:**
 - [ ] **"Already printed"**: print 10 files, list the folder again: "10 of these files were already printed (last on ...)"; Untick them; change one file and list again: 9.
       **Result:**
-- [ ] **Damaged settings.** Delete half of %APPDATA%\FolderToPaper\presets.json in Notepad: next start says your saved
+- [ ] **Damaged settings.** Delete half of %APPDATA%\BulkPrinter\presets.json in Notepad: next start says your saved
       settings could not be read and keeps a copy; make presets.json read-only and save a setting: one plain message.
       **Result:**

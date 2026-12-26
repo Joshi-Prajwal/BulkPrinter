@@ -1,5 +1,5 @@
 name: Printer test result
-description: Tell us how FolderToPaper works with your real printer, also when all is well
+description: Tell us how BulkPrinter works with your real printer, also when all is well
 labels: [printer test]
 body:
   - type: input
@@ -12,8 +12,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: FolderToPaper and Windows version
-      placeholder: 0.10.0 on Windows 11
+      label: BulkPrinter and Windows version
+      placeholder: 0.10.1 on Windows 11
     validations:
       required: true
   - type: checkboxes

@@ -2,22 +2,25 @@
 
 What changed in each version, newest first. The downloads are on the [Releases page](../../releases).
 
-## 0.10.0 (pre-release, 2026-12-26)
-First open-source version, under the MIT licence.
+## 0.10.1 (2026-12-26)
+- **The name is BulkPrinter again**, in the program, the installers, the folders and the documents.
+- Settings, saved settings and history are in `%APPDATA%\BulkPrinter` again, the same place as in 0.9.0.
+- The installers are made to replace 0.9.0 and 0.10.0 (not tested on a real PC yet).
 
-- **New name: FolderToPaper.** It was called BulkPrinter, but another Windows program already uses that name. The
-  program, the installers, the folders and the environment variables all have the new name.
-- The new installers are made to replace BulkPrinter 0.9.0 (not tested on a real PC yet).
-- Settings, saved settings and history now live in `%APPDATA%\FolderToPaper`. They are not copied from
-  `%APPDATA%\BulkPrinter`: before you update, use Manage > Export to keep your saved settings, then import them again.
+Known issues: [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
+
+## 0.10.0 (withdrawn, 2026-12-26)
+First open-source version, under the MIT licence. It was on the Releases page for about an hour, under the name
+FolderToPaper; 0.10.1 replaces it.
+
+- New name: FolderToPaper (changed back in 0.10.1).
+- Settings, saved settings and history were in `%APPDATA%\FolderToPaper`. Newer versions do not read them.
 - Fixed: the portable ZIP stored its folders in a way that some unzip programs could not read.
 - New for contributors: contributing guide, code of conduct, security page, issue forms, and an automatic build and test
   for every change.
 
-Known issues: [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
-
 ## 0.9.0 (release candidate, 2026-11-13)
-First version with installers. It was called BulkPrinter.
+First version with installers.
 
 - Prints every PDF in a folder, one file at a time, in the order on the screen; pictures (JPG, PNG, TIFF, BMP, GIF) and,
   with Microsoft Office on the PC, Word, Excel and PowerPoint files too.

@@ -1,6 +1,6 @@
 # Screenshots for the client README (release\screenshots) and, with -Out, for the GitHub README (screenshots).
 # Light theme unless -Theme Dark; Normal text, demo mode only:
-# FOLDERTOPAPER_FAKE_PRINTERS=1 (pretend printers, nothing is printed), data in %TEMP% (FOLDERTOPAPER_DATA_DIR), sample PDFs
+# BULKPRINTER_FAKE_PRINTERS=1 (pretend printers, nothing is printed), data in %TEMP% (BULKPRINTER_DATA_DIR), sample PDFs
 # with neutral names in C:\Demo\Invoices\March (made here, deleted at the end). Uses the published app (artifacts\publish).
 # Each picture is the window's visible frame only (DWM bounds), so nothing behind the window is captured.
 # The report picture (7) is the report page rendered by Microsoft Edge headless (no address bar, so no file path).
@@ -9,7 +9,7 @@ param([string]$Out = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -
       [ValidateSet('Light', 'Dark')][string]$Theme = 'Light')
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\UiAutomation.ps1"
-$Exe = Join-Path $Repo 'artifacts\publish\FolderToPaper.exe'
+$Exe = Join-Path $Repo 'artifacts\publish\BulkPrinter.exe'
 if (-not (Test-Path $Exe)) { throw "Build first: $Exe is missing (tools\build-release.ps1)." }
 $Edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $Edge) { throw 'Microsoft Edge was not found (needed for the report picture).' }
@@ -40,7 +40,7 @@ Get-ChildItem $Out -Filter *.png -ErrorAction SilentlyContinue | Remove-Item
 $folder = 'C:\Demo\Invoices\March'
 # C:\Demo is deleted at the end, so it must not hold anything of the user's.
 if (Test-Path 'C:\Demo') { throw 'C:\Demo already exists. Move it away first; this script deletes C:\Demo when it ends.' }
-$work = Join-Path $env:TEMP ('FolderToPaper\client-shots-' + [guid]::NewGuid().ToString('N').Substring(0, 6))
+$work = Join-Path $env:TEMP ('BulkPrinter\client-shots-' + [guid]::NewGuid().ToString('N').Substring(0, 6))
 $data = Join-Path $work 'data'
 try {
     # 12 sample PDFs, 1 to 5 pages, named Invoice-001.pdf ... Invoice-012.pdf.
@@ -99,7 +99,7 @@ try {
         Invoke (NameLike $root 'Open last folder*'); NameLike $root '12 files,*' 30000 | Out-Null; Start-Sleep 1
         Picture $p '11-already-printed.png'
         Invoke (NameLike $root 'Print 12 files*'); Answer $p 'Print' | Out-Null
-        NameLike $root 'FolderToPaper cannot reach*' 30000 | Out-Null; Start-Sleep 1
+        NameLike $root 'BulkPrinter cannot reach*' 30000 | Out-Null; Start-Sleep 1
         Picture $p '05-pause-banner.png'
         Click-Name $root 'Stop'; Start-Sleep 2
     } finally { Close-App $p }
