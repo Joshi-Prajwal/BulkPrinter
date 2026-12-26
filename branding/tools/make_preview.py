@@ -19,7 +19,7 @@ def ico_frames(path):
 f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
 W, H = 1400, 1180
 sheet = Image.new("RGB", (W, H), "#FFFFFF"); d = ImageDraw.Draw(sheet)
-fr = ico_frames(os.path.join(ROOT, "branding/app-icon/BulkPrinter.ico"))
+fr = ico_frames(os.path.join(ROOT, "branding/app-icon/FolderToPaper.ico"))
 # icon sizes on 3 backgrounds
 for row, (bg, fg) in enumerate((("#F4F8FE", "#222"), ("#202020", "#EEE"), ("#000000", "#EEE"))):
     d.rectangle([0, row * 150, W, row * 150 + 150], fill=bg); x = 20
@@ -41,9 +41,6 @@ for i, n in enumerate(names):
 y = 660
 a = Image.open(os.path.join(ROOT, "installer/assets/wix/WixUIDialogBmp.bmp")); sheet.paste(a, (20, y))
 b = Image.open(os.path.join(ROOT, "installer/assets/wix/WixUIBannerBmp.bmp")); sheet.paste(b, (20, y + 330))
-c = Image.open(os.path.join(ROOT, "installer/assets/exe-setup/wizard-164x314.bmp")); sheet.paste(c, (540, y))
-for i, s in enumerate((58, 97, 159)):
-    im = Image.open(os.path.join(ROOT, f"installer/assets/exe-setup/wizard-small-{s}.bmp")); sheet.paste(im, (740 + i * 175, y))
 e1 = Image.open(os.path.join(ROOT, "branding/illustrations/empty-state-light.png")).convert("RGBA").resize((300, 200))
 bg1 = Image.new("RGBA", (300, 200), "#F4F8FE"); bg1.alpha_composite(e1); sheet.paste(bg1.convert("RGB"), (740, y + 175))
 e2 = Image.open(os.path.join(ROOT, "branding/illustrations/empty-state-dark.png")).convert("RGBA").resize((300, 200))

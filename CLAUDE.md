@@ -1,7 +1,7 @@
-# BulkPrinter: project rules (read at the start of every session)
+# FolderToPaper: project rules (read at the start of every session)
 
 ## What it is
-BulkPrinter is a Windows 10/11 x64 desktop app. The user chooses a folder; every PDF in it prints one by one, automatically, on a printer installed in Windows. Example: 500 PDFs (5 pages, 20 pages, 1 page and so on); each prints completely, in order. Users are all ages including people over 60 who are not technical. Internal product for a few customers. GitHub: github.com/Joshi-Prajwal/BulkPrinte, private, branch main; push only when the owner asks. Never push the old local branch master or its tags (they hold private details, see docs/RESTORE.md). No telemetry, no network calls, no accounts, no licensing, English only, no Windows 7. Milestone 1 is PDF only; Word, Excel and pictures come later.
+FolderToPaper is a Windows 10/11 x64 desktop app. The user chooses a folder; every PDF in it prints one by one, automatically, on a printer installed in Windows. Example: 500 PDFs (5 pages, 20 pages, 1 page and so on); each prints completely, in order. Users are all ages including people over 60 who are not technical. Open source under the MIT licence: github.com/Joshi-Prajwal/FolderToPaper, branch main; push only when the owner asks. The app was called BulkPrinter until 0.9.0. Never push the owner's old local branch master or its tag v0.9.0-rc1. No telemetry, no network calls, no accounts, no licence keys, English only, no Windows 7. Milestone 1 is PDF only; Word, Excel and pictures come later.
 
 ## Stack (fixed)
 C# on .NET 10 LTS. WPF with MVVM (CommunityToolkit.Mvvm). Our own light/dark theme dictionaries; no heavy UI libraries. xUnit for tests. PDF handling with PDFium (permissive licence); the exact wrapper is chosen in step 02 and recorded in docs/DECISIONS.md. Installers later: MSI (WiX) plus an EXE setup plus a portable ZIP.
@@ -26,30 +26,30 @@ C# on .NET 10 LTS. WPF with MVVM (CommunityToolkit.Mvvm). Our own light/dark the
 - Ask me a question only if a decision truly blocks you and cannot be undone. Otherwise pick the simplest option and note it in docs/DECISIONS.md.
 
 ## Folder structure
-BulkPrinter/
-  CLAUDE.md, THIRD-PARTY-NOTICES.md, BulkPrinter.sln, global.json, Directory.Build.props, .editorconfig, .gitignore
+FolderToPaper/
+  CLAUDE.md, THIRD-PARTY-NOTICES.md, FolderToPaper.sln, global.json, Directory.Build.props, .editorconfig, .gitignore
   docs/                 STATUS.md, DECISIONS.md, TEST_PLAN.md (create when first needed)
   src/
-    BulkPrinter.Core/       models, job runner, state machine, settings, presets, history, journal, OptionRules. No UI, no Windows printing.
-    BulkPrinter.Pdf/        PDF page count, page sizes, validation (PDFium wrapper)
-    BulkPrinter.Printing/   printer catalog, capabilities, print engine, spooler monitor (Windows only)
-    BulkPrinter.Convert/    later: Word, Excel, pictures
-    BulkPrinter.App/        WPF app: Views, ViewModels, Themes, Assets
+    FolderToPaper.Core/       models, job runner, state machine, settings, presets, history, journal, OptionRules. No UI, no Windows printing.
+    FolderToPaper.Pdf/        PDF page count, page sizes, validation (PDFium wrapper)
+    FolderToPaper.Printing/   printer catalog, capabilities, print engine, spooler monitor (Windows only)
+    FolderToPaper.Convert/    later: Word, Excel, pictures
+    FolderToPaper.App/        WPF app: Views, ViewModels, Themes, Assets
   tests/
-    BulkPrinter.Core.Tests/, BulkPrinter.Pdf.Tests/, BulkPrinter.Printing.Tests/, fixtures/
+    FolderToPaper.Core.Tests/, FolderToPaper.Pdf.Tests/, FolderToPaper.Printing.Tests/, fixtures/
   installer/            wix/, setup-exe/, build.ps1 (later)
-  tools/                run-tests.ps1, BulkPrinter.Tools (developer console tool), make-fixtures, collect-diagnostics (later)
+  tools/                run-tests.ps1, FolderToPaper.Tools (developer console tool), make-fixtures, collect-diagnostics (later)
   artifacts/            build output, git-ignored
 Dependencies point one way: App -> Printing, Pdf, Core. Printing -> Pdf -> Core (the print engine draws pages with PDFium). Pdf -> Core. Core depends on nothing of ours. Everything that touches Windows (printers, spooler, registry, dialogs) sits behind a small interface with a fake for tests.
 
 ## Architecture summary
-- Core types: PrintJobItem (path, name, pages, paper size in mm, status, error text); PrintOptions (printer, copies, duplex None/LongEdge/ShortEdge, colour Colour/BlackAndWhite, paper mode MatchEachFile or Fixed(name), orientation Auto/Portrait/Landscape); run states Idle, Checking, Ready, Running, Paused, Stopping, Finished; JobRunner runs ticked items strictly one at a time; Journal (JSON lines, flushed after every file) for crash recovery; settings, presets, history as files in %APPDATA%\BulkPrinter written atomically.
+- Core types: PrintJobItem (path, name, pages, paper size in mm, status, error text); PrintOptions (printer, copies, duplex None/LongEdge/ShortEdge, colour Colour/BlackAndWhite, paper mode MatchEachFile or Fixed(name), orientation Auto/Portrait/Landscape); run states Idle, Checking, Ready, Running, Paused, Stopping, Finished; JobRunner runs ticked items strictly one at a time; Journal (JSON lines, flushed after every file) for crash recovery; settings, presets, history as files in %APPDATA%\FolderToPaper written atomically.
 - Interfaces: IPdfInspector (never throws; returns pages, page sizes, encrypted, damaged); IPrinterCatalog; IPrintEngine.PrintAsync(item, options, ct) returns Sent, Failed(reason) or Unknown; ISpoolerMonitor reports Printed, Stuck, Error after sending. Fakes for all of them.
 - Printing method (proven in step 03): render each PDF page with PDFium onto the printer device context through PrintDocument/PrinterSettings/PageSettings, with per-file copies, duplex, colour, paper size, orientation; page sizes can change inside one file via QueryPageSettings. Never use the shell "printto" verb or SumatraPDF.
 - Mixed paper: read page sizes in mm; match to the printer's paper list with about 3 mm tolerance in either orientation; default "Match each file"; if the printer lacks the size, warn before the run; never scale silently.
 - Never queue all jobs at once: send one file, wait until Windows accepted it (later: until the queue shows it finished), then send the next.
 - Threads: UI thread only draws; folder scanning and PDF inspection run in the background with limited parallelism (about 3), cancellable; printing runs on one worker; every long operation takes a CancellationToken.
-- Storage: %APPDATA%\BulkPrinter\settings.json, presets.json, history.jsonl, journal.jsonl, logs\app.log. Temp files only in %TEMP%\BulkPrinter, cleaned on exit and on start. Nothing written in the install folder.
+- Storage: %APPDATA%\FolderToPaper\settings.json, presets.json, history.jsonl, journal.jsonl, logs\app.log. Temp files only in %TEMP%\FolderToPaper, cleaned on exit and on start. Nothing written in the install folder.
 - PDFs are untrusted input: open read-only, catch every exception around PDFium, support long paths and Unicode names.
 
 ## Product behaviour

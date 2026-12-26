@@ -1,7 +1,7 @@
 # Clean-PC installer tests in Windows Sandbox (a throw-away Windows; nothing is installed on this PC).
 # Needs the Windows feature "Windows Sandbox" (Windows 10/11 Pro or Enterprise). Build first:
 #   tools\build-release.ps1 -UpgradeTest
-# then run this script. It writes BulkPrinter-Tests.wsb (dist\ read-only, a results folder read-write, these scripts
+# then run this script. It writes FolderToPaper-Tests.wsb (dist\ read-only, a results folder read-write, these scripts
 # read-only) and starts the Sandbox, which runs Run-InSandbox.ps1 by itself and shuts down when done.
 # Results: installer\tests\results\<time>\ (copy the logs to docs\installer-test-logs\ afterwards).
 param([string]$Repo = (Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent))
@@ -25,7 +25,7 @@ $wsb = @"
   </LogonCommand>
 </Configuration>
 "@
-$file = Join-Path $results 'BulkPrinter-Tests.wsb'
+$file = Join-Path $results 'FolderToPaper-Tests.wsb'
 Set-Content $file $wsb -Encoding utf8
 Start-Process $sandbox $file
 "Sandbox started; results will appear in $results (summary.txt when finished)."

@@ -5,6 +5,7 @@ artifacts/
 *.user
 *.suo
 TestResults/
+__pycache__/
 
 # Generated test PDFs (tools: make-fixtures)
 tests/fixtures/generated/

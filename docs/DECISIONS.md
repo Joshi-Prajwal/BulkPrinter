@@ -1,5 +1,7 @@
 # Decisions already made
 
+The app was called BulkPrinter until version 0.9.0; decisions made before 2026-12-26 use the old name.
+
 Add new decisions at the bottom with the date and the reason.
 
 | Decision | Reason |
@@ -187,7 +189,13 @@ Saved settings behaviour (step 06):
 | 2026-11-14: The client ZIP is written entry by entry with forward slashes | Windows PowerShell 5.1's ZipFile.CreateFromDirectory wrote backslashes, which the ZIP format does not allow (other unzip tools can show them as part of the file name). |
 | 2026-11-14: The report picture is the report page rendered by Edge headless | Opening it in the normal browser would show this PC's file path in the address bar. |
 | 2026-12-26: The project goes to GitHub (Joshi-Prajwal/BulkPrinte), private first | Owner decision; replaces "No GitHub push, no remote". Public later, when the owner says so. |
-| 2026-12-26: GitHub gets a new branch `main` that starts with one commit; the old branch `master` and the tag v0.9.0-rc1 stay on the owner's PC | The old commits contain a private email address and the PC's user name. Commits on `main` use GitHub's noreply address. How to go back: docs/RESTORE.md. |
+| 2026-12-26: GitHub gets a new branch `main` that starts with one commit; the old branch `master` and the tag v0.9.0-rc1 stay on the owner's PC | The old commits hold private details. Commits on `main` use GitHub's noreply address. |
 | 2026-12-26: The 88 development pictures in docs/screenshots are not on `main` | Some show edges of other windows. They are still in `master`. The new pictures are in `screenshots`, in workflow order. |
 | 2026-12-26: No open-source licence | Not decided by the owner, so all rights are reserved. |
 | 2026-12-26: Before going public, decide on the name | See the first row: a free tool with a similar name exists. |
+| 2026-12-26: New name FolderToPaper, version 0.10.0 | Owner approved. Another free Windows program that prints many files is called BulkPrinter. A web and GitHub search found no program named FolderToPaper (not a trademark check). |
+| 2026-12-26: The installer upgrade codes stay the same | The new version is meant to replace BulkPrinter 0.9.0 instead of installing beside it. |
+| 2026-12-26: Old settings are not moved to the new data folder | 0.9.0 was only a release candidate; saved settings can be exported and imported. |
+| 2026-12-26: Open source under the MIT licence | Owner approved. Replaces "No open-source licence". It fits all the libraries we ship. |
+| 2026-12-26: The Inno Setup pictures (installer/assets/exe-setup) are deleted | Nothing used them (the setup EXE is made with WiX), and they showed the old name. |
+| 2026-12-26: GitHub Actions builds and tests every change; releases are still built by hand | The release build needs Microsoft Print to PDF, Office and a person who checks it. |

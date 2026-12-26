@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please remove private file names, folder names and document contents first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you see, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FolderToPaper version
+      description: It is shown on the Printers page.
+      placeholder: 0.10.0
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: How did you get it?
+      options: [Setup EXE, MSI, Portable ZIP, Built from source]
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer
+      description: Brand, model, and USB or network.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Pictures, or lines from the log (Printers, then "Open logs folder").

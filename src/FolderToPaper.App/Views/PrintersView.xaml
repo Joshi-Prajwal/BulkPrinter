@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="FolderToPaper.App.Views.PrintersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+    <DockPanel Margin="0,0,0,16" LastChildFill="False">
+      <Button DockPanel.Dock="Left" Content="Back" Command="{Binding BackCommand}" Margin="0,0,16,0" />
+      <TextBlock DockPanel.Dock="Left" Text="Printers" Style="{StaticResource TitleText}" VerticalAlignment="Center" />
+      <Button DockPanel.Dock="Right" Command="{Binding Printers.RefreshCommand}" Margin="16,0,0,0" AutomationProperties.Name="Refresh">
+        <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource InlineIcon}" Content="{StaticResource Icon.Refresh}" /><TextBlock Text="Refresh" VerticalAlignment="Center" /></StackPanel>
+      </Button>
+    </DockPanel>
+
+    <TextBlock Text="Looking for printers..." Margin="0,0,0,16"
+               Visibility="{Binding Printers.IsLoading, Converter={StaticResource BoolToVisibility}}" />
+
+    <Border Style="{StaticResource Card}"
+            Visibility="{Binding Printers.IsEmpty, Converter={StaticResource BoolToVisibility}}">
+      <StackPanel>
+        <TextBlock Text="No printers found. Add a printer in Windows, then press Refresh." TextWrapping="Wrap" Margin="0,0,0,16" />
+        <Button Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                Command="{Binding Printers.RefreshCommand}" AutomationProperties.Name="Refresh">
+          <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource InlineIcon}" Content="{StaticResource Icon.Refresh}" /><TextBlock Text="Refresh" VerticalAlignment="Center" /></StackPanel>
+        </Button>
+      </StackPanel>
+    </Border>
+
+    <ItemsControl ItemsSource="{Binding Printers.Printers}" Focusable="False">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,16" MinHeight="{DynamicResource RowMinHeight}">
+            <StackPanel>
+              <WrapPanel Margin="0,0,0,8">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="{DynamicResource FontSizeButton}"
+                           TextWrapping="Wrap" Margin="0,0,16,0" />
+                <Border Background="{DynamicResource PrimaryBrush}" CornerRadius="4" Padding="8,0"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding IsDefault, Converter={StaticResource BoolToVisibility}}">
+                  <TextBlock Text="Default" Foreground="{DynamicResource OnPrimaryBrush}" FontWeight="SemiBold" />
+                </Border>
+              </WrapPanel>
+
+              <WrapPanel Margin="0,0,0,4">
+                <ContentControl x:Name="StatusIcon" Style="{StaticResource InlineIcon}" Content="{StaticResource Icon.Help}"
+                                Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock x:Name="StatusWord" Text="{Binding StatusText}" FontWeight="SemiBold" Margin="0,0,16,0"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock Text="{Binding KindText}" Style="{StaticResource SecondaryText}" />
+              </WrapPanel>
+              <TextBlock Text="{Binding CapabilitiesText}" Style="{StaticResource SecondaryText}" Margin="0,0,0,16" />
+
+              <WrapPanel>
+                <Button Content="Print a test page" Command="{Binding PrintTestPageCommand}" Margin="0,0,16,8"
+                        AutomationProperties.Name="{Binding Name, StringFormat='Print a test page on {0}'}" />
+                <Button Content="Open Windows printer settings" Command="{Binding OpenSettingsCommand}" Margin="0,0,16,8"
+                        AutomationProperties.Name="{Binding Name, StringFormat='Open Windows printer settings for {0}'}" />
+              </WrapPanel>
+              <TextBlock x:Name="MessageText" Text="{Binding Message}" TextWrapping="Wrap" Margin="0,8,0,0" />
+            </StackPanel>
+          </Border>
+          <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Message}" Value="{x:Null}">
+              <Setter TargetName="MessageText" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusKind}" Value="Ready">
+              <Setter TargetName="StatusIcon" Property="Content" Value="{StaticResource Icon.Check}" />
+              <Setter TargetName="StatusIcon" Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+              <Setter TargetName="StatusWord" Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusKind}" Value="Offline">
+              <Setter TargetName="StatusIcon" Property="Content" Value="{StaticResource Icon.Warning}" />
+              <Setter TargetName="StatusIcon" Property="Foreground" Value="{DynamicResource WarningBrush}" />
+              <Setter TargetName="StatusWord" Property="Foreground" Value="{DynamicResource WarningBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusKind}" Value="Error">
+              <Setter TargetName="StatusIcon" Property="Content" Value="{StaticResource Icon.Failed}" />
+              <Setter TargetName="StatusIcon" Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+              <Setter TargetName="StatusWord" Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+            </DataTrigger>
+          </DataTemplate.Triggers>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <!-- About: the version and the logs, for support. -->
+    <Border Style="{StaticResource Card}" Margin="0,8,0,16">
+      <WrapPanel>
+        <TextBlock Text="{Binding VersionText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,24,8"
+                   AutomationProperties.Name="{Binding VersionText}" />
+        <Button Command="{Binding OpenLogsFolderCommand}" Margin="0,0,0,8" AutomationProperties.Name="Open logs folder"
+                Visibility="{Binding CanOpenLogs, Converter={StaticResource BoolToVisibility}}">
+          <StackPanel Orientation="Horizontal"><ContentControl Style="{StaticResource InlineIcon}" Content="{StaticResource Icon.Folder}" /><TextBlock Text="Open logs folder" VerticalAlignment="Center" /></StackPanel>
+        </Button>
+      </WrapPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

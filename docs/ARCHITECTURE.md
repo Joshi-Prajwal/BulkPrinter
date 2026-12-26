@@ -6,11 +6,11 @@ Small, native, boring. Core logic has no UI and no Windows printing code, so it 
 ## Folder structure (create exactly this)
 
 ```
-BulkPrinter/
+FolderToPaper/
   CLAUDE.md
   README.md
   THIRD-PARTY-NOTICES.md
-  BulkPrinter.sln
+  FolderToPaper.sln
   global.json                 pins the .NET 10 SDK
   Directory.Build.props       nullable on, warnings as errors, shared version
   .editorconfig
@@ -20,18 +20,18 @@ BulkPrinter/
   branding/                   icon pack: app icon (ico, png, mono), SVG masters, UI icons (Icons.xaml + svg),
                               empty-state pictures, tiles, contact sheet; tools/build_assets.py regenerates it
   src/
-    BulkPrinter.Core/         models, job queue, state machine, settings, history. No UI, no Windows printing.
-    BulkPrinter.Pdf/          PDF page count, page sizes, validation, PDFium wrapper
-    BulkPrinter.Printing/     printer catalog, capabilities, print engine, spooler monitor (Windows only)
-    BulkPrinter.Convert/      Word, Excel, PowerPoint -> temporary PDF with the user's own Office (late-bound COM, step 08)
-    BulkPrinter.App/          WPF app: Views, ViewModels, Themes, Assets (app icon, empty-state pictures),
+    FolderToPaper.Core/         models, job queue, state machine, settings, history. No UI, no Windows printing.
+    FolderToPaper.Pdf/          PDF page count, page sizes, validation, PDFium wrapper
+    FolderToPaper.Printing/     printer catalog, capabilities, print engine, spooler monitor (Windows only)
+    FolderToPaper.Convert/      Word, Excel, PowerPoint -> temporary PDF with the user's own Office (late-bound COM, step 08)
+    FolderToPaper.App/          WPF app: Views, ViewModels, Themes, Assets (app icon, empty-state pictures),
                               Resources/Icons.xaml (copy of branding/ui-icons/Icons.xaml), App.xaml
   tests/
-    BulkPrinter.Core.Tests/
-    BulkPrinter.Pdf.Tests/
-    BulkPrinter.Printing.Tests/   includes tests that print to "Microsoft Print to PDF" as a file
-    BulkPrinter.App.Tests/        WPF-side tests (branding files now; view models from step 05)
-    BulkPrinter.Convert.Tests/    Office rules with fakes; Category=Office uses the real Office (run-tests.ps1 -Office)
+    FolderToPaper.Core.Tests/
+    FolderToPaper.Pdf.Tests/
+    FolderToPaper.Printing.Tests/   includes tests that print to "Microsoft Print to PDF" as a file
+    FolderToPaper.App.Tests/        WPF-side tests (branding files now; view models from step 05)
+    FolderToPaper.Convert.Tests/    Office rules with fakes; Category=Office uses the real Office (run-tests.ps1 -Office)
     fixtures/                     generated test PDFs (script creates them, not committed if large)
   installer/
     assets/                   icon and wizard pictures for step 09 (see installer/assets/README.md)
@@ -54,7 +54,7 @@ Core:
 - `RunState` machine: Idle, Checking, Ready, Running, Paused, Stopping, Finished.
 - `JobRunner`: runs items strictly one at a time, reports progress through events, honours pause/stop, writes the journal after each item.
 - `Journal` (JSON lines): crash-safe record of run id, items, status per item.
-- `SettingsStore`, `HistoryStore`, `Presets`: files in %APPDATA%\BulkPrinter, written atomically (write temp file, then replace).
+- `SettingsStore`, `HistoryStore`, `Presets`: files in %APPDATA%\FolderToPaper, written atomically (write temp file, then replace).
 
 Pdf:
 - `IPdfInspector`: `Inspect(path)` returns pages, page sizes, encrypted flag, damaged flag. Must never throw to the UI; returns a result object.
@@ -97,7 +97,7 @@ Dependencies: Printing -> Pdf -> Core (the engine draws pages with PDFium). Stil
   never be retried automatically. Sent is not Printed: confirming with the queue is step 07.
 - Render mode: DirectToPrinter by default; Bitmap300 (300 DPI picture of each page) is the compatibility mode a
   printer setting can switch to later (step 06). Evidence in docs/DECISIONS.md.
-- Dev tool (`tools/BulkPrinter.Tools`): `print-one` (Microsoft Print to PDF with --out only, unless --confirm-real),
+- Dev tool (`tools/FolderToPaper.Tools`): `print-one` (Microsoft Print to PDF with --out only, unless --confirm-real),
   `roundtrip`, `render-compare`, `soak`, `compare`, `render-png`. Spooler tests: `tools\run-tests.ps1 -Spooler`.
 
 ## Job runner (built in step 04)
@@ -128,7 +128,7 @@ All in Core, tested with fakes. `JobRunner.RunAsync(RunPlan, IProgress<RunProgre
 - Keep awake: `IPowerRequest` is held while the run prints and released while paused and at the end in every case
   (finally block). Windows: `WindowsPowerRequest` = SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) on a
   small dedicated thread (the flag belongs to a thread); never ES_DISPLAY_REQUIRED.
-- Single instance: `SingleInstance` = named mutex `Global\BulkPrinter.<hash of DOMAIN\user>`, held open (not owned),
+- Single instance: `SingleInstance` = named mutex `Global\FolderToPaper.<hash of DOMAIN\user>`, held open (not owned),
   so one copy per Windows user across all sessions. A second copy wakes the first and exits.
 - Storage problems never stop printing: a failed journal or history write is logged and the user is told once per
   run through the `Warning` event (`RunWarning`, plain words).
@@ -150,7 +150,7 @@ All in Core, tested with fakes. `JobRunner.RunAsync(RunPlan, IProgress<RunProgre
 | File changed before printing | inspected again: new pages and paper, or Cannot open / Needs a password | Prints with the new values, or next file |
 | Anything else goes wrong in the runner itself | (unchanged) | End = Interrupted, warning shown, journal kept for recovery |
 
-### Journal: %APPDATA%\BulkPrinter\journal.jsonl
+### Journal: %APPDATA%\FolderToPaper\journal.jsonl
 
 One JSON object per line (camelCase, enums as names), opened with FileOptions.WriteThrough and flushed to the disk
 (FlushFileBuffers) after every line. A RunStarted line starts a new file; any older journal becomes journal.last.jsonl.
@@ -179,12 +179,12 @@ a `RecoveryReport`; the last journal line about each file decides:
 | ItemStarting with no result after it, or ItemResult Unknown | Unknown: "Check the printer", never printed again by itself |
 | ItemResult NotSent, or nothing | Waiting (nothing of it was sent, so printing it is safe) |
 
-The report has the words for the step 05 screen: "BulkPrinter closed while printing. 37 files were sent. 1 file needs
+The report has the words for the step 05 screen: "FolderToPaper closed while printing. 37 files were sent. 1 file needs
 checking. 462 files are waiting." and the choices "Continue with the 462 files" (`ResumePlan()`: the Waiting files
 only, in the old order, with the old settings), "Start over" (`Discard()` puts the journal aside) and "Close" (nothing
 changes; offered again next start).
 
-### History: %APPDATA%\BulkPrinter\history.jsonl
+### History: %APPDATA%\FolderToPaper\history.jsonl
 
 One line per Completed or Stopped run: run id, start and end time (UTC), printer, end, files total, counts per status,
 the names (not paths) of up to 50 files that did not end as Sent, and how many there were. Appended with write-through.
@@ -192,7 +192,7 @@ Past 5 MB the file becomes history.1.jsonl (one old file kept).
 
 ## Saved settings per printer (built in step 06)
 
-`PresetStore` (Core) keeps `%APPDATA%\BulkPrinter\presets.json` (or under BULKPRINTER_DATA_DIR):
+`PresetStore` (Core) keeps `%APPDATA%\FolderToPaper\presets.json` (or under FOLDERTOPAPER_DATA_DIR):
 
 ```json
 { "schemaVersion": 1, "migratedOldOptions": true,
@@ -228,7 +228,7 @@ Past 5 MB the file becomes history.1.jsonl (one old file kept).
 - Recovery: `ItemConfirmed` -> `RecoveredStatus.Printed`; a Sent result without it -> `RecoveredStatus.Sent`. Both are
   never printed again and are carried into the resumed run (journal `carried`, history, report).
 - `RunReportData.From(plan, summary)` (carried-over rows first, then the run in order) and `RunReportWriter.Write`:
-  `AppPaths.ReportsFolder` = Documents\BulkPrinter Reports, or `<BULKPRINTER_DATA_DIR>\Reports`. Files are created
+  `AppPaths.ReportsFolder` = Documents\FolderToPaper Reports, or `<FOLDERTOPAPER_DATA_DIR>\Reports`. Files are created
   with `FileMode.CreateNew` (never overwrite). CSV: UTF-8 with BOM, CRLF, RFC 4180 quoting; a cell starting with `=`,
   `+`, `-`, `@`, tab or CR gets a leading apostrophe. HTML: one file, no scripts, no links, no fonts, a
   Content-Security-Policy `default-src 'none'`, the five HTML special characters escaped. Any failure returns null,
@@ -254,7 +254,7 @@ send the next. This keeps the Windows print queue small and stops one stuck job 
 ## Queue wait (built in step 05)
 
 `QueueWatchGate : IPrinterQueueGate` (Core, pure logic) reads the queue through `IPrintQueueReader`; Windows:
-`WindowsPrintQueueReader` (Printing) = OpenPrinter with default access + EnumJobs level 1. Read only: BulkPrinter never
+`WindowsPrintQueueReader` (Printing) = OpenPrinter with default access + EnumJobs level 1. Read only: FolderToPaper never
 pauses, changes or deletes any queue job.
 
 - Our job only: same document name as the engine gave it (the file name), same Windows user, submitted at or after the
@@ -276,7 +276,7 @@ pauses, changes or deletes any queue job.
   status "Sent"; step 07 will use LeftQueueNormally to show "Printed".
 - After a crash, a file whose queue result was CancelledInWindows or TimedOut counts as "needs checking".
 
-Demo mode (`BULKPRINTER_FAKE_PRINTERS=1`) uses `DemoPrintEngine` and `DemoQueueGate` (App) with the pretend printers:
+Demo mode (`FOLDERTOPAPER_FAKE_PRINTERS=1`) uses `DemoPrintEngine` and `DemoQueueGate` (App) with the pretend printers:
 nothing is printed; file names containing "unknown", "paperout" or "cancelled" show those pauses (used for screenshots).
 
 ## Recovery screen and carried-over files (step 05)
@@ -313,7 +313,7 @@ is collected after each picture file.
 
 Office files, in the job runner (`JobRunnerOptions.Office`, an `IOfficeConverter`):
 1. journal `ItemStarting`; the row shows Printing with "Preparing..." (`PrintJobItem.Detail`);
-2. `ConvertAsync(original, %TEMP%\BulkPrinter\convert\bp-<guid>.pdf)`; problems end the file without printing
+2. `ConvertAsync(original, %TEMP%\FolderToPaper\convert\bp-<guid>.pdf)`; problems end the file without printing
    (Needs a password, Cannot open this file, Failed "Office took too long", Failed "needs Microsoft Office"); Stop now
    makes it Waiting; "Word is open" (opened during the run) pauses the run (`PauseReason.OfficeOpen`);
 3. the temporary PDF is read with the normal inspector: the row gets its real pages and paper;
@@ -331,7 +331,7 @@ asking (an encrypted .docx/.xlsx/.pptx is found before opening: an OLE file with
 PowerPoint export PDF with standard settings; Excel exports the whole workbook as it would print (each sheet's page setup
 and print areas). One file at a time on one STA thread; 120 s per file; on timeout or Stop now only our Office process is
 killed (by its id), and a stuck thread is replaced. Our Office processes are put in a kill-on-close job object, so
-Windows ends them if BulkPrinter is killed (tested). Not handled (as Office prints by default): hidden sheets are not
+Windows ends them if FolderToPaper is killed (tested). Not handled (as Office prints by default): hidden sheets are not
 printed, very wide sheets print across several pages as Excel's page setup says, comments and speaker notes are not
 printed, documents that need a write password or show their own dialogs time out after 120 s.
 
@@ -340,17 +340,17 @@ Journal format 2 (`RunStarted.format = 2`): `ItemStarting` means only "taken" (a
 ItemStarting). Recovery: ItemStarting without ItemPrinting is Waiting (nothing was sent); ItemPrinting without a result is
 Unknown ("Check the printer"). Older journals (no format) keep their meaning: ItemStarting is Unknown.
 
-Demo and tests: `BULKPRINTER_FAKE_OFFICE=none` (no Office) or `present` (`DemoOfficeConverter`: writes small A4 PDFs,
-"password"/"broken"/"slow" in a name for the problems); `BULKPRINTER_FAKE_OFFICE_OPEN=Word` pretends Word is open.
+Demo and tests: `FOLDERTOPAPER_FAKE_OFFICE=none` (no Office) or `present` (`DemoOfficeConverter`: writes small A4 PDFs,
+"password"/"broken"/"slow" in a name for the problems); `FOLDERTOPAPER_FAKE_OFFICE_OPEN=Word` pretends Word is open.
 
 ## Hardening (step 10)
 
-**PDF reader worker.** Listing reads PDFs in `BulkPrinter.PdfWorker.exe` (next to BulkPrinter.exe, self-contained like it):
+**PDF reader worker.** Listing reads PDFs in `FolderToPaper.PdfWorker.exe` (next to FolderToPaper.exe, self-contained like it):
 one JSON request per line on its standard input (`{"path":...}`), one answer per line on its standard output (problem,
 pages, page sizes in mm). `IsolatedPdfInspector` keeps up to 2 workers, gives each file 10 s, and on a timeout or a crash
 kills only that worker: the file is "Cannot open this file" ("This file took too long to open...") and the next file gets
 a fresh worker. Workers are in the kill-on-close job (`KillOnCloseJob`, Core, shared with Office), so they never outlive
-BulkPrinter. The worker writes no log and no file. Printing still draws with PDFium inside BulkPrinter: a file that
+FolderToPaper. The worker writes no log and no file. Printing still draws with PDFium inside FolderToPaper: a file that
 passed the worker but hangs while rendering would stop the run at that file (docs/KNOWN-ISSUES.md). Why: the step 10
 corpus of 2,054 damaged PDFs found files that keep PDFium busy for good; in-process, one of them held PDFium's lock and
 stopped the rest of the scan.
@@ -358,9 +358,9 @@ stopped the rest of the scan.
 **Crash handling.** `App.Fatal` handles unhandled exceptions on the screen thread, any background thread, and unobserved
 tasks: the stack trace goes to the log, the run is halted at once (`JobRunner.Halt`: no new file, no more journal lines, so
 the journal keeps no RunFinished and the next start offers recovery; a file already in the engine recovers as "Check the
-printer"), the journal file is closed, the keep-awake request released, the message "BulkPrinter hit a problem and needs
+printer"), the journal file is closed, the keep-awake request released, the message "FolderToPaper hit a problem and needs
 to close. Your printing record is safe. Open it again to continue." shown, and the process exits with code 3. Test hook:
-`BULKPRINTER_INJECT_CRASH=ui:N|thread:N|task:N` (throws after N files; nothing without it). The app also refuses Windows
+`FOLDERTOPAPER_INJECT_CRASH=ui:N|thread:N|task:N` (throws after N files; nothing without it). The app also refuses Windows
 or an installer asking it to close while it prints (`SessionEnding`).
 
 **Paths.** Native DLLs load only from the app folder and System32 (`DefaultDllImportSearchPaths`, all assemblies). A file
@@ -369,16 +369,16 @@ device name. OneDrive files that are not on this PC ("recall on data access") ar
 yet (OneDrive)", unticked. "Open report" opens only .html/.csv inside the reports folder; "Open folder" opens only a
 folder (a file of that name is refused).
 
-**Temporary files.** Only under `%TEMP%\BulkPrinter`: `convert\bp-<guid>.pdf` (Office files while they print; deleted after
+**Temporary files.** Only under `%TEMP%\FolderToPaper`: `convert\bp-<guid>.pdf` (Office files while they print; deleted after
 each file, and at start and exit), `selftest-<guid>.pdf` (deleted at once). Nothing else is written there by the app.
 
 **What is logged** (`logs\app.log`, plain text, 1 MB per file, the newest 3 files kept: app.log, app.1.log, app.2.log):
-start and close, version, data folder kind (normal, BULKPRINTER_DATA_DIR, portable), theme, high contrast on, Office found,
+start and close, version, data folder kind (normal, FOLDERTOPAPER_DATA_DIR, portable), theme, high contrast on, Office found,
 printers found and their capability reads (printer names), each run's start and end (run id, number of files, printer,
 counts), report file names, listing totals and times, files that could not be read and why (the file name appears in
 some of these lines), Office conversions (time and outcome, no names), queue waits, every unexpected exception with its
 stack trace (Windows' or Office's own text can contain a file or folder path), the self-test result, measured UI stalls
-when BULKPRINTER_MEASURE_UI=1. Never the contents of a document, never a password, never anything sent anywhere.
+when FOLDERTOPAPER_MEASURE_UI=1. Never the contents of a document, never a password, never anything sent anywhere.
 
 ## Threads
 - UI thread only draws.
@@ -387,14 +387,14 @@ when BULKPRINTER_MEASURE_UI=1. Never the contents of a document, never a passwor
 - Every long operation takes a CancellationToken.
 
 ## Storage
-- `%APPDATA%\BulkPrinter\settings.json`, `presets.json`, `history.jsonl`, `journal.jsonl`, `logs\app.log` (rotating, size-limited).
-- `BULKPRINTER_DATA_DIR`: when this environment variable is set, ALL app data (settings, journal, history, logs) goes to
+- `%APPDATA%\FolderToPaper\settings.json`, `presets.json`, `history.jsonl`, `journal.jsonl`, `logs\app.log` (rotating, size-limited).
+- `FOLDERTOPAPER_DATA_DIR`: when this environment variable is set, ALL app data (settings, journal, history, logs) goes to
   that folder instead (`AppPaths.DataFolder`). UI test scripts and tools use it so they never touch the real
-  %APPDATA%\BulkPrinter. The tools use it too when set; otherwise they write to %TEMP%\BulkPrinter.
-- Microsoft Print to PDF output: "Documents\BulkPrinter PDFs" by default (settings `PdfOutputFolder`), each file saved as
+  %APPDATA%\FolderToPaper. The tools use it too when set; otherwise they write to %TEMP%\FolderToPaper.
+- Microsoft Print to PDF output: "Documents\FolderToPaper PDFs" by default (settings `PdfOutputFolder`), each file saved as
   `<original name>.pdf`, never overwriting (" (2)", " (3)", ...; `PdfOutputNames`).
-- Temp files in `%TEMP%\BulkPrinter\` and removed on exit and on next start. Office files become
-  `%TEMP%\BulkPrinter\convert\bp-<guid>.pdf` while they print (deleted after each file, at start and at exit).
+- Temp files in `%TEMP%\FolderToPaper\` and removed on exit and on next start. Office files become
+  `%TEMP%\FolderToPaper\convert\bp-<guid>.pdf` while they print (deleted after each file, at start and at exit).
 - Nothing is written inside the install folder.
 
 ## Robustness
@@ -411,26 +411,26 @@ Plain text log with time, level, message. Log file names only if the user allows
 
 ## Packaging (step 09)
 `tools\build-release.ps1` (see docs/RELEASE.md) builds everything into `dist\` (git-ignored).
-- Publish: `dotnet publish src\BulkPrinter.App -c Release -r win-x64 --self-contained -p:PublishReadyToRun=true`, no
+- Publish: `dotnet publish src\FolderToPaper.App -c Release -r win-x64 --self-contained -p:PublishReadyToRun=true`, no
   .pdb, no trimming, no single file (WPF). 249 files, about 141 MB; nothing else needed on the PC (the .NET 10 runtime
   and WPF are inside; pdfium.dll uses only Windows' own DLLs; the runtime's native files use the Universal C runtime,
   part of Windows 10). ReadyToRun: measured about 0.1 s faster start for +1 MB.
-- MSI (`installer\wix`, WiX Toolset 5.0.2 SDK project): per machine, `Program Files\BulkPrinter`, `licenses\` with every
-  licence text, `THIRD-PARTY-NOTICES.md`, Start menu and desktop shortcuts "BulkPrinter" with the icon. Version from
+- MSI (`installer\wix`, WiX Toolset 5.0.2 SDK project): per machine, `Program Files\FolderToPaper`, `licenses\` with every
+  licence text, `THIRD-PARTY-NOTICES.md`, Start menu and desktop shortcuts "FolderToPaper" with the icon. Version from
   `Directory.Build.props`, Manufacturer from `installer\branding.props`, the fixed UpgradeCode from
   `installer\upgrade-codes.props`. MajorUpgrade (newer replaces older, same version reinstalls, older refused with "A
-  newer version of BulkPrinter is already installed."). Launch conditions: 64-bit, Windows build 14393 or newer (read from
-  the registry). Restart Manager asks a running BulkPrinter to close (MSIRMSHUTDOWN=0, never forced); the app refuses a
+  newer version of FolderToPaper is already installed."). Launch conditions: 64-bit, Windows build 14393 or newer (read from
+  the registry). Restart Manager asks a running FolderToPaper to close (MSIRMSHUTDOWN=0, never forced); the app refuses a
   close request while it is printing (Application.SessionEnding). UI: one welcome page with Install, progress, Finish
-  with "Start BulkPrinter" (WixShellExec, not elevated); Repair/Remove pages from WixUI. Compression "high".
+  with "Start FolderToPaper" (WixShellExec, not elevated); Repair/Remove pages from WixUI. Compression "high".
 - Setup EXE (`installer\setup-exe`): a WiX Burn bundle that contains the same MSI (no second installer technology), our
   copy of WiX's HyperlinkLarge theme without the licence controls, Install/Close, progress, Finish with "Start
-  BulkPrinter". Burn hides the MSI's own Add/Remove entry, so an EXE install shows one entry (the bundle), whose Uninstall
+  FolderToPaper". Burn hides the MSI's own Add/Remove entry, so an EXE install shows one entry (the bundle), whose Uninstall
   removes the MSI; an MSI install shows the MSI's entry.
 - Portable ZIP: the publish folder plus `portable.txt`, `README.txt`, the notices and `licenses\`. The marker makes
   `AppPaths` keep all data in `Data\` next to the exe (settings, saved settings, journal, history, logs, reports, the
-  Microsoft Print to PDF output). `BULKPRINTER_DATA_DIR` still wins over the marker.
-- `BulkPrinter.exe --selftest`: no window, no lock, no settings touched; PDFium draws a built-in page, printers are
+  Microsoft Print to PDF output). `FOLDERTOPAPER_DATA_DIR` still wins over the marker.
+- `FolderToPaper.exe --selftest`: no window, no lock, no settings touched; PDFium draws a built-in page, printers are
   listed (names), the data folder is written and cleaned, Office is detected; result in `logs\selftest.json`, exit code
   0 when all is well (1 PDF, 2 data folder, 3 printers, 9 unexpected).
 - Checks without installing: `installer\tests\Verify-Release.ps1` (MSI tables read-only, `msiexec /a` extraction with

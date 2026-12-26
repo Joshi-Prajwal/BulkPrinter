@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <!-- FOLDERTOPAPER_TEST_CULTURE: run the tests in another culture (step 10). -->
+    <Compile Include="..\TestCulture.cs" Link="TestCulture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FolderToPaper.Core\FolderToPaper.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Theme files are read as plain XML to check key names and colour contrast. -->
+    <None Include="..\..\src\FolderToPaper.App\Themes\Light.xaml;..\..\src\FolderToPaper.App\Themes\Dark.xaml" Link="Themes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

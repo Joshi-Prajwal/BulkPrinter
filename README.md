@@ -1,30 +1,36 @@
 <p align="center">
-  <img src="branding/app-icon/png/BulkPrinter-128.png" width="96" alt="BulkPrinter icon">
+  <img src="branding/app-icon/png/FolderToPaper-128.png" width="96" alt="FolderToPaper icon">
 </p>
 
-<h1 align="center">BulkPrinter</h1>
+<h1 align="center">FolderToPaper</h1>
 
 <p align="center">
   Choose a folder. Press Print. Every file prints, one by one, without opening anything.<br>
-  Windows 10 and 11, 64-bit. Version 0.9.0 (pre-release).
+  A free, open-source app for Windows 10 and 11 (64-bit).
 </p>
 
-![BulkPrinter with a folder of 12 invoices ready to print](screenshots/02-folder-chosen.png)
+<p align="center">
+  <a href="https://github.com/Joshi-Prajwal/FolderToPaper/actions/workflows/build.yml"><img src="https://github.com/Joshi-Prajwal/FolderToPaper/actions/workflows/build.yml/badge.svg?branch=main" alt="Build and test"></a>
+  <a href="../../releases"><b>Download 0.10.0 (pre-release)</b></a> · <a href="CHANGELOG.md">All versions</a> · <a href="LICENSE">MIT licence</a>
+</p>
 
-BulkPrinter is for anyone who has a folder full of documents and wants all of them on paper: offices, shops,
+![FolderToPaper with a folder of 12 invoices ready to print](screenshots/02-folder-chosen.png)
+
+FolderToPaper is for anyone who has a folder full of documents and wants all of them on paper: offices, shops,
 accountants, schools and print shops. If one file has 5 pages, the next 20 and the next 1, each prints completely and in
 the order you see on the screen.
 
 **Contents:** [How it works](#how-it-works) · [Features](#features) · [Download and install](#download-and-install) ·
 [Privacy and safety](#privacy-and-safety) · [What is not tested yet](#what-is-not-tested-yet) ·
-[Build from source](#build-from-source) · [Documentation](#documentation) · [Licence](#licence)
+[Versions](#versions) · [Contribute](#contribute) · [Build from source](#build-from-source) ·
+[Documentation](#documentation) · [Licence](#licence)
 
 ## How it works
 
 The pictures were made in demo mode, with sample invoices and example printers. They are all in the
 [screenshots](screenshots) folder.
 
-### 1. Open BulkPrinter
+### 1. Open FolderToPaper
 
 The three steps are always on one screen: choose, check, print.
 
@@ -32,7 +38,7 @@ The three steps are always on one screen: choose, check, print.
 
 ### 2. Choose a folder and check the list
 
-Click **Choose folder**. BulkPrinter lists every PDF with its pages and paper size. Untick any file you do not want.
+Click **Choose folder**. FolderToPaper lists every PDF with its pages and paper size. Untick any file you do not want.
 A damaged or password-protected file is shown and left out by itself.
 
 ![The list of files with pages, paper and status](screenshots/02-folder-chosen.png)
@@ -56,7 +62,7 @@ One file prints at a time. You can pause, or stop, whenever you like.
 
 ![Files printing one after another](screenshots/05-printing.png)
 
-If the printer is off or out of paper, BulkPrinter waits and tells you what to do.
+If the printer is off or out of paper, FolderToPaper waits and tells you what to do.
 
 ![The message shown when the printer cannot be reached](screenshots/06-printer-problem.png)
 
@@ -72,7 +78,7 @@ Every run has a report, and **History** lists the earlier runs.
 |---|---|
 | ![A printed report](screenshots/08-report.png) | ![The History page](screenshots/09-history.png) |
 
-If you open the same folder again, BulkPrinter reminds you that those files were already printed.
+If you open the same folder again, FolderToPaper reminds you that those files were already printed.
 
 ![The notice for files that were already printed](screenshots/10-already-printed.png)
 
@@ -94,7 +100,7 @@ If you open the same folder again, BulkPrinter reminds you that those files were
 - **Print options:** copies, one or both sides, colour or black and white, fit to page, and the paper size of each file
   or one paper size for all.
 - **Saved settings** for each printer, with export and import.
-- **Pause, stop and continue.** After a crash or power cut, BulkPrinter shows what was already printed and continues
+- **Pause, stop and continue.** After a crash or power cut, FolderToPaper shows what was already printed and continues
   with the rest.
 - **Clear results:** a file shows **Printed** only when the Windows print queue has confirmed it. If the result is not
   known, it says **Check the printer** and does not print the file again by itself.
@@ -107,24 +113,24 @@ Get the files from the [Releases page](../../releases). You do not need to insta
 
 | File | Choose it when |
 |---|---|
-| `BulkPrinter-0.9.0-Setup.exe` | You install it yourself. This is the easiest. |
-| `BulkPrinter-0.9.0-x64.msi` | Your IT department installs programs for you. |
-| `BulkPrinter-0.9.0-portable-x64.zip` | You may not install programs, or you want it on a USB stick. |
+| `FolderToPaper-0.10.0-Setup.exe` | You install it yourself. This is the easiest. |
+| `FolderToPaper-0.10.0-x64.msi` | Your IT department installs programs for you. |
+| `FolderToPaper-0.10.0-portable-x64.zip` | You may not install programs, or you want it on a USB stick. |
 
-1. Double-click **BulkPrinter-0.9.0-Setup.exe**.
+1. Double-click **FolderToPaper-0.10.0-Setup.exe**.
 2. The installer is not signed yet, so Windows may say **"Windows protected your PC"**. First check that you downloaded
    the file from this project. Then click **More info** and **Run anyway**.
 3. Click **Yes** when Windows asks for permission, then **Install**.
 
-For the portable version, unpack the ZIP and start `BulkPrinter.exe`. It keeps all its data in its own folder.
+For the portable version, unpack the ZIP and start `FolderToPaper.exe`. It keeps all its data in its own folder.
 
 To check a download, compare its SHA-256 with `SHA256SUMS.txt` on the Releases page:
 
 ```powershell
-Get-FileHash .\BulkPrinter-0.9.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\FolderToPaper-0.10.0-Setup.exe -Algorithm SHA256
 ```
 
-Silent installation, uninstalling and the self-test are described in [Installing BulkPrinter](docs/INSTALLING.md).
+Silent installation, uninstalling and the self-test are described in [Installing FolderToPaper](docs/INSTALLING.md).
 
 ## Privacy and safety
 
@@ -135,7 +141,7 @@ Silent installation, uninstalling and the self-test are described in [Installing
 
 ## What is not tested yet
 
-Version 0.9.0 is a pre-release. The automated tests print only to "Microsoft Print to PDF". These still have to be
+Version 0.10.0 is a pre-release. The automated tests print only to "Microsoft Print to PDF". These still have to be
 checked by a person:
 
 - printing on real printers, including both sides, trays and network printers
@@ -145,14 +151,32 @@ checked by a person:
 "Printed" means that Windows finished sending the file without an error. No program can prove that the paper came out.
 See [Known issues](docs/KNOWN-ISSUES.md) for the full list.
 
+## Versions
+
+| Version | Date | What it is |
+|---|---|---|
+| **0.10.0** (pre-release) | 26 December 2026 | First open-source version. New name: FolderToPaper. |
+| 0.9.0 (release candidate) | 13 November 2026 | First version with installers, under the old name BulkPrinter. |
+| 0.1.0 (development) | 11 to 13 November 2026 | Built step by step, from the printer list to Office files. No installers. |
+
+The [changelog](CHANGELOG.md) says what each one added.
+
+## Contribute
+
+Help is welcome, and you do not have to write code. The most useful thing right now is a **test on a real printer**:
+try a few pages and [tell us what happened](../../issues/new/choose).
+
+For code, start with [Contributing](CONTRIBUTING.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md), and
+report security problems [privately](SECURITY.md).
+
 ## Build from source
 
 You need 64-bit Windows 10 or 11, Git, and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
-dotnet build BulkPrinter.sln -warnaserror
-dotnet test BulkPrinter.sln
-dotnet run --project src/BulkPrinter.App
+dotnet build FolderToPaper.sln -warnaserror
+dotnet test FolderToPaper.sln
+dotnet run --project src/FolderToPaper.App
 ```
 
 | Command | What it does |
@@ -165,20 +189,20 @@ dotnet run --project src/BulkPrinter.App
 To try the app without a printer, use demo mode. It shows pretend printers and prints nothing:
 
 ```powershell
-$env:BULKPRINTER_FAKE_PRINTERS = '1'; dotnet run --project src/BulkPrinter.App
+$env:FOLDERTOPAPER_FAKE_PRINTERS = '1'; dotnet run --project src/FolderToPaper.App
 ```
 
-Set `BULKPRINTER_DATA_DIR` to a folder to keep test data away from your own settings and history.
+Set `FOLDERTOPAPER_DATA_DIR` to a folder to keep test data away from your own settings and history.
 
 ### Project layout
 
 | Folder | What is in it |
 |---|---|
-| `src/BulkPrinter.App` | The WPF screens |
-| `src/BulkPrinter.Core` | Print run, recovery, settings and history; no Windows code |
-| `src/BulkPrinter.Pdf`, `src/BulkPrinter.PdfWorker` | Reading PDFs with PDFium, in a separate process |
-| `src/BulkPrinter.Printing` | Printers, the print engine and the Windows print queue |
-| `src/BulkPrinter.Convert` | Word, Excel and PowerPoint files, through Microsoft Office |
+| `src/FolderToPaper.App` | The WPF screens |
+| `src/FolderToPaper.Core` | Print run, recovery, settings and history; no Windows code |
+| `src/FolderToPaper.Pdf`, `src/FolderToPaper.PdfWorker` | Reading PDFs with PDFium, in a separate process |
+| `src/FolderToPaper.Printing` | Printers, the print engine and the Windows print queue |
+| `src/FolderToPaper.Convert` | Word, Excel and PowerPoint files, through Microsoft Office |
 | `tests` | Automated tests |
 | `installer` | MSI, setup EXE and portable ZIP |
 | `tools` | Build, test and screenshot scripts |
@@ -195,5 +219,6 @@ Built with C#, .NET 10, WPF, CommunityToolkit.Mvvm, PDFium and WiX.
 
 ## Licence
 
-No open-source licence has been chosen, so all rights are reserved. The libraries inside BulkPrinter have their own
-licences: see [Third-party notices](THIRD-PARTY-NOTICES.md).
+FolderToPaper is open source under the [MIT licence](LICENSE): you may use, change and share it, also in commercial
+work, if you keep the copyright and licence notice. The libraries inside it have their own licences: see
+[Third-party notices](THIRD-PARTY-NOTICES.md).

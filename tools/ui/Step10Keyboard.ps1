@@ -3,7 +3,7 @@
 # with the keyboard, Print, Esc on the confirmation (cancels), Print again, Enter (prints), Pause, Resume, Stop after
 # this file, the finished screen, and Tab to "Open report" (not pressed: it would open the browser).
 # Data in %TEMP%, Microsoft Print to PDF into %TEMP%. Screenshots of the focus ring in $Shots.
-param([string]$Shots = (Join-Path $env:TEMP 'BulkPrinter\e2e\shots10'))
+param([string]$Shots = (Join-Path $env:TEMP 'FolderToPaper\e2e\shots10'))
 . "$PSScriptRoot\UiAutomation.ps1"
 New-Item -ItemType Directory -Force $Shots | Out-Null
 $in = Join-Path $Work 'in10kbd'; if (-not (Test-Path $in)) { & $Tool make-pages $in '3,2,4,1,5,2,3,1,2,4,1,3' | Out-Null }

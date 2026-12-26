@@ -1,7 +1,23 @@
 # Changelog
 
+What changed in each version, newest first. The downloads are on the [Releases page](../../releases).
+
+## 0.10.0 (pre-release, 2026-12-26)
+First open-source version, under the MIT licence.
+
+- **New name: FolderToPaper.** It was called BulkPrinter, but another Windows program already uses that name. The
+  program, the installers, the folders and the environment variables all have the new name.
+- The new installers are made to replace BulkPrinter 0.9.0 (not tested on a real PC yet).
+- Settings, saved settings and history now live in `%APPDATA%\FolderToPaper`. They are not copied from
+  `%APPDATA%\BulkPrinter`: before you update, use Manage > Export to keep your saved settings, then import them again.
+- Fixed: the portable ZIP stored its folders in a way that some unzip programs could not read.
+- New for contributors: contributing guide, code of conduct, security page, issue forms, and an automatic build and test
+  for every change.
+
+Known issues: [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md).
+
 ## 0.9.0 (release candidate, 2026-11-13)
-First version for customers to try.
+First version with installers. It was called BulkPrinter.
 
 - Prints every PDF in a folder, one file at a time, in the order on the screen; pictures (JPG, PNG, TIFF, BMP, GIF) and,
   with Microsoft Office on the PC, Word, Excel and PowerPoint files too.
@@ -18,4 +34,16 @@ First version for customers to try.
 Fixed before this release candidate: the Paper box was blank on start (it now shows "Match each file"); Tab now
 moves through the screen in reading order.
 
-Known issues: docs/KNOWN-ISSUES.md.
+## 0.1.0 (development, 2026-11-11 to 2026-11-13)
+The app was built step by step. The version number stayed at 0.1.0 and there were no installers.
+
+| Date | What was added |
+|---|---|
+| 2026-11-11 | The first window, light and dark themes, and the list of installed printers |
+| 2026-11-11 | Choosing a folder and reading PDFs: pages, paper sizes, damaged and password-protected files |
+| 2026-11-12 | Printing: copies, both sides, colour, and mixed paper sizes |
+| 2026-11-12 | Printing one file after another, pause and stop, and continuing after a crash |
+| 2026-11-12 | The app icon, and the three-step screen: choose, check, print |
+| 2026-11-12 | Saved settings for each printer |
+| 2026-11-13 | "Printed" confirmed by the Windows print queue, reports, and History |
+| 2026-11-13 | Pictures, and Word, Excel and PowerPoint files |

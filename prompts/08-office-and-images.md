@@ -6,7 +6,7 @@ Read CLAUDE.md and docs/PRODUCT.md. Milestone 1 must be accepted first.
 Add Word (.doc, .docx), Excel (.xls, .xlsx) and picture (.jpg, .png, .tif, .bmp) files to the same list and the same one-by-one run, without changing the rules.
 
 ## Do
-1. New project `BulkPrinter.Convert`. Detect what is available on the PC: Microsoft Word/Excel (COM automation), or LibreOffice (headless). If neither exists, show those files as "Needs Word, Excel or LibreOffice installed" and unticked, with a plain explanation.
+1. New project `FolderToPaper.Convert`. Detect what is available on the PC: Microsoft Word/Excel (COM automation), or LibreOffice (headless). If neither exists, show those files as "Needs Word, Excel or LibreOffice installed" and unticked, with a plain explanation.
 2. Convert to a temporary PDF from a temporary copy of the original. Never touch the original. Office: open read-only, no macros (disable automation macros), no prompts, no visible window, always release COM objects and kill leftover Office processes the app started. LibreOffice: separate user profile, timeout, kill on timeout.
 3. After conversion the file follows the normal PDF path (page count, paper size, printing, queue check). Before conversion, page count is "unknown" in the list and shows as "?"; the totals line says so.
 4. Pictures: print through the same engine (fit to page option; keep aspect ratio; DPI handling). No upscaling surprises.

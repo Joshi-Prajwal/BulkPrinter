@@ -1,15 +1,15 @@
-# Step 10: measures BulkPrinter against the performance budget in CLAUDE.md and prints one table (PASS or FAIL).
+# Step 10: measures FolderToPaper against the performance budget in CLAUDE.md and prints one table (PASS or FAIL).
 #   tools\check-budgets.ps1 [-App artifacts\publish] [-Soak <folder of Step10Soak results>] [-Dist dist]
 # Measures here: start-up (10 launches, median), idle CPU and memory, listing 500 PDFs and the longest UI stall while
 # listing. Reads from the soak results (tools\ui\Step10Soak.ps1): longest UI stall while printing and memory growth per
-# 100 files. Reads the installer sizes from dist\. Data always in %TEMP% (BULKPRINTER_DATA_DIR). Prints nothing.
+# 100 files. Reads the installer sizes from dist\. Data always in %TEMP% (FOLDERTOPAPER_DATA_DIR). Prints nothing.
 param([string]$App = (Join-Path (Split-Path $PSScriptRoot -Parent) 'artifacts\publish'),
-      [string]$Soak = (Join-Path $env:TEMP 'BulkPrinter\soak-results'),
+      [string]$Soak = (Join-Path $env:TEMP 'FolderToPaper\soak-results'),
       [string]$Dist = (Join-Path (Split-Path $PSScriptRoot -Parent) 'dist'))
 $ErrorActionPreference = 'Stop'
 $Repo = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'ui\UiAutomation.ps1')
-$Exe = Join-Path $App 'BulkPrinter.exe'
+$Exe = Join-Path $App 'FolderToPaper.exe'
 $rows = New-Object System.Collections.Generic.List[object]
 function Budget($what, $value, $budget, [bool]$pass, $how) { $rows.Add([pscustomobject]@{ What = $what; Measured = $value; Budget = $budget; Result = $(if ($pass) { 'PASS' } else { 'FAIL' }); How = $how }) }
 
@@ -26,7 +26,7 @@ Budget 'Memory while idle' "$(($mem | Measure-Object -Average).Average.ToString(
 $in = Join-Path $Work 'budget-500'
 if (@(Get-ChildItem $in -Filter *.pdf -ErrorAction SilentlyContinue).Count -ne 500) { & $Tool make-many $in 500 | Out-Null }
 $data = Join-Path $Work ('budget-data-' + [guid]::NewGuid().ToString('N').Substring(0, 6))
-$p = Start-App $data @{ Theme = 'Light'; LastFolder = $in; PrinterName = 'Microsoft Print to PDF' } -Env @{ BULKPRINTER_MEASURE_UI = '1' }
+$p = Start-App $data @{ Theme = 'Light'; LastFolder = $in; PrinterName = 'Microsoft Print to PDF' } -Env @{ FOLDERTOPAPER_MEASURE_UI = '1' }
 try {
     Start-Sleep 11 # one clean 10 s stall window before listing
     Invoke (NameLike (Root $p) 'Open last folder*')
@@ -37,12 +37,12 @@ $log = Get-Content (Join-Path $data 'logs\app.log')
 $listed = ($log | Select-String 'Listed 500 file\(s\).* in (\d+) ms').Matches[0].Groups[1].Value
 $stall = ($log | Select-String 'UI stall: longest (\d+) ms in the last 10 s' | ForEach-Object { [int]$_.Matches[0].Groups[1].Value } | Measure-Object -Maximum).Maximum
 Budget 'Folder of 500 PDFs listed with pages' "$listed ms" 'a few seconds' ([int]$listed -le 5000) 'app log "Listed 500 file(s) in N ms" (scan + reading every PDF in the worker processes)'
-Budget 'Longest UI stall while listing 500' "$stall ms" 'no freezing (under 250 ms)' ($stall -lt 250) 'BULKPRINTER_MEASURE_UI heartbeat, longest late beat'
+Budget 'Longest UI stall while listing 500' "$stall ms" 'no freezing (under 250 ms)' ($stall -lt 250) 'FOLDERTOPAPER_MEASURE_UI heartbeat, longest late beat'
 Remove-Item -Recurse -Force $data -ErrorAction SilentlyContinue
 
 # 3. From the soak runs: UI stall while printing, memory growth per 100 files.
 # run1000quiet reads nothing by UI Automation while printing, so it is the one that judges memory growth. The other runs
-# are read by the test script every 2 s; that grows native memory in BulkPrinter while it happens (tools\ui\Step10UiaHold.ps1,
+# are read by the test script every 2 s; that grows native memory in FolderToPaper while it happens (tools\ui\Step10UiaHold.ps1,
 # docs/KNOWN-ISSUES.md), so their growth is shown as INFO only.
 foreach ($run in 'run1000quiet', 'run500', 'run2000') {
     $file = Join-Path $Soak "$run.txt"

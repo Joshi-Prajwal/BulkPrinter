@@ -1,4 +1,4 @@
-# Lists every package and native library that ships in BulkPrinter, with its licence, and FAILS on anything that is not
+# Lists every package and native library that ships in FolderToPaper, with its licence, and FAILS on anything that is not
 # MIT, BSD or Apache-2.0 or on the owner-approved list (docs/DECISIONS.md, THIRD-PARTY-NOTICES.md). Step 10.
 #   tools\check-licences.ps1 [-Publish artifacts\publish]
 param([string]$Publish = (Join-Path (Split-Path $PSScriptRoot -Parent) 'artifacts\publish'))
@@ -15,8 +15,8 @@ function Row($kind, $name, $version, $licence, $ok) {
 function Ok($expr) { ($expr -split '\s+(OR|AND)\s+' | Where-Object { $_ -notin 'OR', 'AND' } | ForEach-Object { $_.Trim('()') }) |
     ForEach-Object { $_ -in $Allowed -or $_ -in $Approved } | Where-Object { $_ } | Select-Object -First 1 }
 
-"Packages shipped (BulkPrinter.App and everything it references, transitive):"
-$json = dotnet list (Join-Path $Repo 'src\BulkPrinter.App\BulkPrinter.App.csproj') package --include-transitive --format json | ConvertFrom-Json
+"Packages shipped (FolderToPaper.App and everything it references, transitive):"
+$json = dotnet list (Join-Path $Repo 'src\FolderToPaper.App\FolderToPaper.App.csproj') package --include-transitive --format json | ConvertFrom-Json
 $packages = $json.projects.frameworks | ForEach-Object { $_.topLevelPackages + $_.transitivePackages } | Where-Object { $_ } |
     Sort-Object id -Unique
 $nuget = Join-Path $env:USERPROFILE '.nuget\packages'
@@ -46,7 +46,7 @@ $licenceFiles = @(Get-ChildItem (Join-Path $Repo 'installer\licenses') -File).Co
 "  licence texts shipped: $licenceFiles files in installer\licenses"
 
 "Native files in the publish folder (every one must be known):"
-$knownNative = @('pdfium.dll', 'BulkPrinter.exe', 'BulkPrinter.PdfWorker.exe', 'createdump.exe', 'clretwrc.dll', 'clrgc.dll', 'clrgcexp.dll',
+$knownNative = @('pdfium.dll', 'FolderToPaper.exe', 'FolderToPaper.PdfWorker.exe', 'createdump.exe', 'clretwrc.dll', 'clrgc.dll', 'clrgcexp.dll',
     'clrjit.dll', 'coreclr.dll', 'D3DCompiler_47_cor3.dll', 'hostfxr.dll', 'hostpolicy.dll', 'Microsoft.DiaSymReader.Native.amd64.dll',
     'mscordaccore.dll', 'mscordbi.dll', 'mscorrc.dll', 'msquic.dll', 'PenImc_cor3.dll', 'PresentationNative_cor3.dll',
     'System.IO.Compression.Native.dll', 'vcruntime140_cor3.dll', 'wpfgfx_cor3.dll')
@@ -55,7 +55,7 @@ if (Test-Path $Publish) {
         # A .NET assembly has an assembly name; a native file does not (BadImageFormatException).
         $managed = $true
         try { [Reflection.AssemblyName]::GetAssemblyName($f.FullName) | Out-Null } catch { $managed = $false }
-        if ($managed -and $f.Name -notin 'BulkPrinter.exe', 'BulkPrinter.PdfWorker.exe') { continue }
+        if ($managed -and $f.Name -notin 'FolderToPaper.exe', 'FolderToPaper.PdfWorker.exe') { continue }
         $isKnown = $f.Name -in $knownNative -or $f.Name -like 'mscordaccore_*.dll'
         Row 'file' $f.Name '' $(if ($isKnown) { 'see above (.NET: MIT; pdfium.dll: PDFium)' } else { 'UNKNOWN native file' }) $isKnown
     }

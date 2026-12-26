@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <!-- FOLDERTOPAPER_TEST_CULTURE: run the tests in another culture (step 10). -->
+    <Compile Include="..\TestCulture.cs" Link="TestCulture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FolderToPaper.Pdf\FolderToPaper.Pdf.csproj" />
+    <!-- The PDF reader worker, copied next to the tests (IsolatedPdfInspector looks for it there). -->
+    <ProjectReference Include="..\..\src\FolderToPaper.PdfWorker\FolderToPaper.PdfWorker.csproj" />
+    <!-- FixtureMaker (PDFsharp 6.2.4, MIT) creates the test PDFs; test-only. -->
+    <ProjectReference Include="..\..\tools\FolderToPaper.Tools\FolderToPaper.Tools.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- A PDF found by the step 10 corpus that keeps PDFium busy for good (100,000 references to one page, damaged). -->
+    <None Include="..\fixtures\hostile\hangs-pdfium.pdf" Link="hostile\hangs-pdfium.pdf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-# Runs a damaged-file corpus through BulkPrinter's readers in a CHILD process, so a crash or a hang cannot stop the run.
+# Runs a damaged-file corpus through FolderToPaper's readers in a CHILD process, so a crash or a hang cannot stop the run.
 # The child writes {"start":name} before and {"done":...} after each file. If it exits abnormally, the file that started
 # but never finished crashed it; if no line arrives for $HangSeconds, the child is killed and that file is a hang.
 # Either way the harness records it and starts the child again from the next file. Developer tool (step 10).
@@ -6,7 +6,7 @@
 param([Parameter(Mandatory)][string]$Results, [string]$Folder, [ValidateSet('inspect', 'inspect-isolated', 'inspect-files', 'print', 'convert')][string]$Mode = 'inspect',
       [string]$List, [string]$Out, [int]$HangSeconds = 30)
 $ErrorActionPreference = 'Stop'
-$tool = Join-Path $PSScriptRoot 'BulkPrinter.Tools\bin\Debug\net10.0-windows\BulkPrinter.Tools.exe'
+$tool = Join-Path $PSScriptRoot 'FolderToPaper.Tools\bin\Debug\net10.0-windows\FolderToPaper.Tools.exe'
 $events = "$Results.events.txt"
 $crashes = 0; $hangs = 0; $restarts = 0
 while ($true) {

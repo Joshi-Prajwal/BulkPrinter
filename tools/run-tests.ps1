@@ -7,28 +7,28 @@ param([switch]$Spooler, [switch]$Office)
 $ErrorActionPreference = 'Continue'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
-dotnet build BulkPrinter.sln -warnaserror
+dotnet build FolderToPaper.sln -warnaserror
 if ($LASTEXITCODE -ne 0) { Write-Host "Build failed." -ForegroundColor Red; exit $LASTEXITCODE }
 
-dotnet test BulkPrinter.sln --no-build
+dotnet test FolderToPaper.sln --no-build
 if ($LASTEXITCODE -ne 0) { Write-Host "Tests failed." -ForegroundColor Red; exit $LASTEXITCODE }
 
 if ($Spooler) {
-    $env:BULKPRINTER_SPOOLER_TESTS = '1'
+    $env:FOLDERTOPAPER_SPOOLER_TESTS = '1'
     try {
-        dotnet test tests/BulkPrinter.Printing.Tests --no-build --filter "Category=Spooler" --logger "console;verbosity=normal"
+        dotnet test tests/FolderToPaper.Printing.Tests --no-build --filter "Category=Spooler" --logger "console;verbosity=normal"
         if ($LASTEXITCODE -ne 0) { Write-Host "Spooler tests failed." -ForegroundColor Red; exit $LASTEXITCODE }
     }
-    finally { Remove-Item Env:BULKPRINTER_SPOOLER_TESTS -ErrorAction SilentlyContinue }
+    finally { Remove-Item Env:FOLDERTOPAPER_SPOOLER_TESTS -ErrorAction SilentlyContinue }
 }
 
 if ($Office) {
-    $env:BULKPRINTER_OFFICE_TESTS = '1'
+    $env:FOLDERTOPAPER_OFFICE_TESTS = '1'
     try {
-        dotnet test tests/BulkPrinter.Convert.Tests --no-build --filter "Category=Office" --logger "console;verbosity=normal"
+        dotnet test tests/FolderToPaper.Convert.Tests --no-build --filter "Category=Office" --logger "console;verbosity=normal"
         if ($LASTEXITCODE -ne 0) { Write-Host "Office tests failed." -ForegroundColor Red; exit $LASTEXITCODE }
     }
-    finally { Remove-Item Env:BULKPRINTER_OFFICE_TESTS -ErrorAction SilentlyContinue }
+    finally { Remove-Item Env:FOLDERTOPAPER_OFFICE_TESTS -ErrorAction SilentlyContinue }
 }
 
 Write-Host "Build and tests passed." -ForegroundColor Green

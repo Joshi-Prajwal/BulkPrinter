@@ -1,0 +1,34 @@
+name: Printer test result
+description: Tell us how FolderToPaper works with your real printer, also when all is well
+labels: [printer test]
+body:
+  - type: input
+    id: printer
+    attributes:
+      label: Printer
+      description: Brand, model, and USB or network.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FolderToPaper and Windows version
+      placeholder: 0.10.0 on Windows 11
+    validations:
+      required: true
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: What worked?
+      options:
+        - label: Files printed completely and in the right order
+        - label: Two or more copies
+        - label: Both sides
+        - label: Black and white
+        - label: Mixed paper sizes
+        - label: Pause and Continue
+        - label: The right message when the printer was off or out of paper
+  - type: textarea
+    id: problems
+    attributes:
+      label: What did not work, or looked wrong?

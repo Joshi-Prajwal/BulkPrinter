@@ -1,5 +1,7 @@
 # Status log
 
+The app was called BulkPrinter until version 0.9.0; older entries use the old name.
+
 Claude Code: add one entry per finished step, newest at the top. Use this exact shape.
 
 ## Step NN: title (date)

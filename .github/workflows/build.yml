@@ -1,0 +1,20 @@
+# Builds with warnings as errors and runs the normal tests for every change. It publishes nothing.
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build FolderToPaper.sln -warnaserror
+      - run: dotnet format FolderToPaper.sln --no-restore --verify-no-changes
+      - run: dotnet test FolderToPaper.sln --no-build

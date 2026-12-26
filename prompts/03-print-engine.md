@@ -12,7 +12,7 @@ Print one PDF correctly to a chosen printer with the chosen options. Prove it wi
    c. Check per-file settings reach the driver: copies, duplex, colour or black and white, paper size, orientation. For Microsoft Print to PDF some will not apply; say which, and do not pretend.
    d. Check a file with pages of different sizes (A4 then A3): does each page use its own paper size?
    If (a) is not good enough, try the fallback in the architecture doc and report the quality and memory cost honestly.
-2. Implement `IPrintEngine.PrintAsync(item, options, ct)` in `BulkPrinter.Printing`. Rules:
+2. Implement `IPrintEngine.PrintAsync(item, options, ct)` in `FolderToPaper.Printing`. Rules:
    - One file = one print job with a clear document name (the file name).
    - Paper: "Match each file" picks the printer's paper size nearest to each page (tolerance about 3 mm, either orientation). If none matches, return a clear "paper size not available" result before printing, never print on the wrong size silently.
    - Never modify the PDF. Never leave temp files behind.

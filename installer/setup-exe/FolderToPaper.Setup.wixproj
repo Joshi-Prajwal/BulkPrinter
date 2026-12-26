@@ -1,0 +1,16 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!-- The EXE setup: a WiX Burn bundle around the SAME MSI (one install, one upgrade path).
+       MsiPath: the MSI built by installer\wix (build-release.ps1 passes it). -->
+  <Import Project="..\branding.props" />
+  <Import Project="..\upgrade-codes.props" />
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <OutputName>FolderToPaper-$(Version)-Setup</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <MsiPath Condition="'$(MsiPath)' == ''">$(MSBuildThisFileDirectory)..\wix\bin\Release\en-US\FolderToPaper-$(Version)-x64.msi</MsiPath>
+    <DefineConstants>Version=$(Version);Manufacturer=$(Manufacturer);BundleUpgradeCode=$(BundleUpgradeCode);MsiPath=$(MsiPath)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Bal.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

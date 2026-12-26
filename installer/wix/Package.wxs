@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- BulkPrinter MSI: per-machine in Program Files\BulkPrinter. See docs/ARCHITECTURE.md, "Packaging". -->
+<!-- FolderToPaper MSI: per-machine in Program Files\FolderToPaper. See docs/ARCHITECTURE.md, "Packaging". -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="BulkPrinter" Manufacturer="$(Manufacturer)" Version="$(Version)" UpgradeCode="$(UpgradeCode)"
+  <Package Name="FolderToPaper" Manufacturer="$(Manufacturer)" Version="$(Version)" UpgradeCode="$(UpgradeCode)"
            Scope="perMachine" Compressed="yes" Language="1033" InstallerVersion="500">
-    <SummaryInformation Description="BulkPrinter $(Version)" Manufacturer="$(Manufacturer)" />
+    <SummaryInformation Description="FolderToPaper $(Version)" Manufacturer="$(Manufacturer)" />
 
     <!-- A newer version replaces the older one; the same version installs over itself (repair); an older one is refused. -->
     <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="!(loc.Downgrade)" />
@@ -17,39 +17,39 @@
     <Launch Condition="Installed OR (BP_WINDOWSBUILD &gt;= 14393)" Message="!(loc.NeedsWindows10)" />
 
     <!-- Add or remove programs: icon, publisher, version; Repair and Uninstall only. -->
-    <Icon Id="BulkPrinter.ico" SourceFile="..\assets\BulkPrinter.ico" />
-    <Property Id="ARPPRODUCTICON" Value="BulkPrinter.ico" />
+    <Icon Id="FolderToPaper.ico" SourceFile="..\assets\FolderToPaper.ico" />
+    <Property Id="ARPPRODUCTICON" Value="FolderToPaper.ico" />
     <Property Id="ARPNOMODIFY" Value="1" />
-    <!-- Restart Manager: a running BulkPrinter is asked to close (the user sees it); it is never killed. -->
+    <!-- Restart Manager: a running FolderToPaper is asked to close (the user sees it); it is never killed. -->
     <Property Id="MSIRMSHUTDOWN" Value="0" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="BulkPrinter">
+      <Directory Id="INSTALLFOLDER" Name="FolderToPaper">
         <Directory Id="LicensesFolder" Name="licenses" />
       </Directory>
     </StandardDirectory>
 
-    <Feature Id="Main" Title="BulkPrinter" Level="1" AllowAbsent="no">
+    <Feature Id="Main" Title="FolderToPaper" Level="1" AllowAbsent="no">
       <ComponentGroupRef Id="AppFiles" />
     </Feature>
 
-    <UIRef Id="BulkPrinterUI" />
+    <UIRef Id="FolderToPaperUI" />
   </Package>
 
   <Fragment>
     <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
-      <!-- The program, with both shortcuts named "BulkPrinter" and its own icon. -->
+      <!-- The program, with both shortcuts named "FolderToPaper" and its own icon. -->
       <Component Id="MainExe">
-        <File Id="BulkPrinterExe" Source="$(PublishDir)BulkPrinter.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="BulkPrinter" Description="Print every PDF in a folder"
-                    WorkingDirectory="INSTALLFOLDER" Icon="BulkPrinter.ico" Advertise="yes" />
-          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="BulkPrinter" Description="Print every PDF in a folder"
-                    WorkingDirectory="INSTALLFOLDER" Icon="BulkPrinter.ico" Advertise="yes" />
+        <File Id="FolderToPaperExe" Source="$(PublishDir)FolderToPaper.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="FolderToPaper" Description="Print every PDF in a folder"
+                    WorkingDirectory="INSTALLFOLDER" Icon="FolderToPaper.ico" Advertise="yes" />
+          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="FolderToPaper" Description="Print every PDF in a folder"
+                    WorkingDirectory="INSTALLFOLDER" Icon="FolderToPaper.ico" Advertise="yes" />
         </File>
       </Component>
       <!-- Everything else of the self-contained publish (the .NET runtime, WPF, pdfium.dll, our dlls). -->
       <Files Include="$(PublishDir)**">
-        <Exclude Files="$(PublishDir)BulkPrinter.exe" />
+        <Exclude Files="$(PublishDir)FolderToPaper.exe" />
       </Files>
       <Component Id="Notices">
         <File Id="ThirdPartyNotices" Source="..\..\THIRD-PARTY-NOTICES.md" KeyPath="yes" />

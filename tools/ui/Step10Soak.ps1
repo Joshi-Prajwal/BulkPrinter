@@ -1,35 +1,35 @@
 # Step 10 scale and soak with the REAL published app (artifacts\soak; data, inputs and outputs in %TEMP%; Microsoft
-# Print to PDF only). Scenarios run one after another (only one BulkPrinter may run):
-#   scan20k   list 20,000 tiny PDFs: time, memory, longest UI stall (BULKPRINTER_MEASURE_UI=1)
+# Print to PDF only). Scenarios run one after another (only one FolderToPaper may run):
+#   scan20k   list 20,000 tiny PDFs: time, memory, longest UI stall (FOLDERTOPAPER_MEASURE_UI=1)
 #   run500    500 mixed files (PDFs, pictures, 20 Office files with the real Office if present)
 #   run2000   2,000 tiny PDFs
 #   run1000ui, run1000quiet  1,000 tiny PDFs with the memory log; "quiet" reads nothing by UI Automation while printing
 #   idle      30 minutes idle with the window open, then 10 minutes paused mid-run
 # During runs: every 100 printed files private and working-set memory, GDI and USER objects, handles, threads, and the
-# size of %TEMP%\BulkPrinter. Results in $Out (one text file per scenario).
-param([string]$Scenarios = 'scan20k,run500,run2000,idle', [string]$Out = (Join-Path $env:TEMP 'BulkPrinter\soak-results'),
+# size of %TEMP%\FolderToPaper. Results in $Out (one text file per scenario).
+param([string]$Scenarios = 'scan20k,run500,run2000,idle', [string]$Out = (Join-Path $env:TEMP 'FolderToPaper\soak-results'),
       [int]$IdleMinutes = 30, [int]$PausedMinutes = 10)
 . "$PSScriptRoot\UiAutomation.ps1"
-$Exe = Join-Path $Repo 'artifacts\soak\BulkPrinter.exe'
+$Exe = Join-Path $Repo 'artifacts\soak\FolderToPaper.exe'
 if (-not ('Gui' -as [type])) { Add-Type 'using System; using System.Runtime.InteropServices; public static class Gui { [DllImport("user32.dll")] public static extern uint GetGuiResources(IntPtr p, uint f); }' }
 New-Item -ItemType Directory -Force $Out | Out-Null
 $pdf = 'Microsoft Print to PDF'
-function TempMb { [math]::Round(((Get-ChildItem (Join-Path $env:TEMP 'BulkPrinter') -Recurse -File -ErrorAction SilentlyContinue |
+function TempMb { [math]::Round(((Get-ChildItem (Join-Path $env:TEMP 'FolderToPaper') -Recurse -File -ErrorAction SilentlyContinue |
     Where-Object { $_.FullName -notmatch '\\(e2e|soak|corpus|publish|pdfium-release|soak-results)' } | Measure-Object Length -Sum).Sum) / 1MB, 1) }
 function Sample($p, $label) {
     $p.Refresh()
-    $workers = @(Get-Process BulkPrinter.PdfWorker -ErrorAction SilentlyContinue)
+    $workers = @(Get-Process FolderToPaper.PdfWorker -ErrorAction SilentlyContinue)
     "{0,-10} private {1,6:N1} MB  working {2,6:N1} MB  GDI {3,4}  USER {4,4}  handles {5,5}  threads {6,3}  workers {7}  temp {8} MB  cpu {9:N1} s" -f $label,
         ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB), [Gui]::GetGuiResources($p.Handle, 0), [Gui]::GetGuiResources($p.Handle, 1),
         $p.HandleCount, $p.Threads.Count, $workers.Count, (TempMb), $p.TotalProcessorTime.TotalSeconds
 }
 # -Quiet: while printing, no UI Automation at all (only the output files are counted), to tell growth in the app from
-# growth caused by a UI Automation client reading the 2,000-row list every 2 s. -Memory: BULKPRINTER_MEASURE_MEMORY=1.
+# growth caused by a UI Automation client reading the 2,000-row list every 2 s. -Memory: FOLDERTOPAPER_MEASURE_MEMORY=1.
 function Run-Folder($name, $in, $count, [hashtable]$extra = @{}, [switch]$Quiet, [switch]$Memory) {
     $out = Join-Path $Work "soak-out-$name"; Remove-Item -Recurse -Force $out -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $out | Out-Null
     $data = Join-Path $Work "soak-data-$name"; Remove-Item -Recurse -Force $data -ErrorAction SilentlyContinue
     $settings = @{ Theme = 'Light'; PrinterName = $pdf; LastFolder = $in; PdfOutputFolder = $out } + $extra
-    $envs = @{ BULKPRINTER_MEASURE_UI = '1' }; if ($Memory) { $envs.BULKPRINTER_MEASURE_MEMORY = '1' }
+    $envs = @{ FOLDERTOPAPER_MEASURE_UI = '1' }; if ($Memory) { $envs.FOLDERTOPAPER_MEASURE_MEMORY = '1' }
     $p = Start-App $data $settings -Env $envs
     $lines = @()
     try {
@@ -61,7 +61,7 @@ foreach ($s in ($Scenarios -split ',' | ForEach-Object { $_.Trim() })) {
         'scan20k' {
             $in = Join-Path $Work 'soak-20k'; if (@(Get-ChildItem $in -Filter *.pdf -ErrorAction SilentlyContinue).Count -ne 20000) { & $Tool make-many $in 20000 --tiny | Out-Null }
             $data = Join-Path $Work 'soak-data-scan'; Remove-Item -Recurse -Force $data -ErrorAction SilentlyContinue
-            $p = Start-App $data @{ Theme = 'Light'; PrinterName = $pdf; LastFolder = $in } -Env @{ BULKPRINTER_MEASURE_UI = '1' }
+            $p = Start-App $data @{ Theme = 'Light'; PrinterName = $pdf; LastFolder = $in } -Env @{ FOLDERTOPAPER_MEASURE_UI = '1' }
             try {
                 $root = Root $p
                 Sample $p 'before' | Add-Content $file

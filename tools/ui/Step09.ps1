@@ -1,12 +1,12 @@
-# Step 09: the portable ZIP, end to end, WITHOUT BULKPRINTER_DATA_DIR (the marker file decides).
+# Step 09: the portable ZIP, end to end, WITHOUT FOLDERTOPAPER_DATA_DIR (the marker file decides).
 # Unpacks dist\*portable*.zip into %TEMP%, runs --selftest, starts the real app with UI Automation, prints 5 PDFs to
 # Microsoft Print to PDF, and checks that everything went into the Data folder next to the exe and that nothing was
-# written to %APPDATA%\BulkPrinter or the BulkPrinter folders in Documents.
+# written to %APPDATA%\FolderToPaper or the FolderToPaper folders in Documents.
 . "$PSScriptRoot\UiAutomation.ps1"
 $Zip = Get-ChildItem (Join-Path $Repo 'dist') -Filter '*portable*.zip' | Select-Object -First 1
-$root = Join-Path $env:TEMP ("BulkPrinter\portable-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+$root = Join-Path $env:TEMP ("FolderToPaper\portable-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 $docs = [Environment]::GetFolderPath('MyDocuments')
-$watched = @((Join-Path $env:APPDATA 'BulkPrinter'), (Join-Path $docs 'BulkPrinter Reports'), (Join-Path $docs 'BulkPrinter PDFs'))
+$watched = @((Join-Path $env:APPDATA 'FolderToPaper'), (Join-Path $docs 'FolderToPaper Reports'), (Join-Path $docs 'FolderToPaper PDFs'))
 function Snapshot {
     foreach ($w in $watched) {
         if (Test-Path $w) { Get-ChildItem $w -Recurse -Force -File | ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" } }
@@ -17,13 +17,13 @@ $before = @(Snapshot)
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::ExtractToDirectory($Zip.FullName, $root)
-$app = (Get-ChildItem $root -Recurse -Filter BulkPrinter.exe | Select-Object -First 1).DirectoryName
+$app = (Get-ChildItem $root -Recurse -Filter FolderToPaper.exe | Select-Object -First 1).DirectoryName
 "ZIP: $($Zip.Name) -> $app; top level: $((Get-ChildItem $app -File | Where-Object { $_.Extension -in '.txt', '.md' }).Name -join ', '); licenses: $(@(Get-ChildItem (Join-Path $app 'licenses')).Count) files"
 
 # --selftest without the variable: the marker makes it use Data.
-$psi = New-Object System.Diagnostics.ProcessStartInfo -ArgumentList (Join-Path $app 'BulkPrinter.exe'), '--selftest'
+$psi = New-Object System.Diagnostics.ProcessStartInfo -ArgumentList (Join-Path $app 'FolderToPaper.exe'), '--selftest'
 $psi.UseShellExecute = $false
-$psi.Environment.Remove('BULKPRINTER_DATA_DIR') | Out-Null
+$psi.Environment.Remove('FOLDERTOPAPER_DATA_DIR') | Out-Null
 $p = [Diagnostics.Process]::Start($psi); $p.WaitForExit(120000) | Out-Null
 $st = Get-Content (Join-Path $app 'Data\logs\selftest.json') -Raw | ConvertFrom-Json
 "SELFTEST: exit $($p.ExitCode); ok=$($st.Ok); portable=$($st.Portable); data=$($st.DataFolder); printers=$($st.Printers.Count); office=$($st.OfficeInstalled -join ',')"
@@ -32,9 +32,9 @@ $st = Get-Content (Join-Path $app 'Data\logs\selftest.json') -Raw | ConvertFrom-
 $in = Join-Path $root 'in5'
 & $Tool make-pages $in '2,1,3,1,2' | Out-Null
 @{ Theme = 'Light'; PrinterName = 'Microsoft Print to PDF'; LastFolder = $in } | ConvertTo-Json | Set-Content (Join-Path $app 'Data\settings.json') -Encoding utf8
-$psi = New-Object System.Diagnostics.ProcessStartInfo (Join-Path $app 'BulkPrinter.exe')
+$psi = New-Object System.Diagnostics.ProcessStartInfo (Join-Path $app 'FolderToPaper.exe')
 $psi.UseShellExecute = $false
-$psi.Environment.Remove('BULKPRINTER_DATA_DIR') | Out-Null
+$psi.Environment.Remove('FOLDERTOPAPER_DATA_DIR') | Out-Null
 $p = [Diagnostics.Process]::Start($psi)
 for ($i = 0; $i -lt 300 -and -not ($p.MainWindowHandle -ne 0 -and [BpWin]::IsWindowVisible($p.MainWindowHandle)); $i++) { Start-Sleep -Milliseconds 50; $p.Refresh() }
 Start-Sleep 2
