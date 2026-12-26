@@ -168,8 +168,8 @@ See [Known issues](docs/KNOWN-ISSUES.md) for the full list.
 
 | Version | Date | What it is |
 |---|---|---|
-| **0.10.1** | 26 December 2026 | The newest version, under the name BulkPrinter. |
-| 0.10.0 (withdrawn) | 26 December 2026 | First open-source version. For a short time the app was called FolderToPaper. |
+| **0.10.1** | 26 December 2026 | The newest version, with direct downloads. |
+| 0.10.0 (withdrawn) | 26 December 2026 | First open-source version, replaced by 0.10.1. |
 | 0.9.0 (release candidate) | 13 November 2026 | First version with installers. |
 | 0.1.0 (development) | 11 to 13 November 2026 | Built step by step, from the printer list to Office files. No installers. |
 
