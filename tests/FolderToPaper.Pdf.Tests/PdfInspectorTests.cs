@@ -231,11 +231,12 @@ public class PdfBatchTests
         var paths = Enumerable.Range(0, 1000).Select(i => $"{i}.pdf").ToList();
         using var cts = new CancellationTokenSource();
         var reported = 0;
-        var timer = System.Diagnostics.Stopwatch.StartNew();
+        var timer = new System.Diagnostics.Stopwatch();
         await PdfBatch.InspectAllAsync(paths, inspector, (_, _) =>
         {
-            if (Interlocked.Increment(ref reported) == 5)
-                cts.Cancel(); // like choosing another folder while reading
+            if (Interlocked.Increment(ref reported) != 5) return;
+            timer.Start(); // only the time after cancelling counts, not how fast this PC starts the work
+            cts.Cancel(); // like choosing another folder while reading
         }, cts.Token);
         Assert.True(timer.ElapsedMilliseconds < 2000, $"took {timer.ElapsedMilliseconds} ms");
         Assert.InRange(reported, 5, 7); // at most the files already being read finish
