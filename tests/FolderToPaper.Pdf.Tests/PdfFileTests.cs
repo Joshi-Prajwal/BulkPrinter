@@ -4,6 +4,10 @@ using F = FolderToPaper.Tools.FixtureMaker;
 
 namespace FolderToPaper.Pdf.Tests;
 
+// These tests measure the memory of the whole test process, so no other test may run beside them.
+[CollectionDefinition("pdfium-memory", DisableParallelization = true)]
+public class PdfiumMemoryCollection;
+
 [Collection("pdfium-memory")]
 public class PdfFileTests : IClassFixture<FixtureFolder>
 {
@@ -19,6 +23,19 @@ public class PdfFileTests : IClassFixture<FixtureFolder>
         using var p = Process.GetCurrentProcess();
         p.Refresh();
         return p.PrivateMemorySize64;
+    }
+
+    /// <summary>The smallest growth in MB of three equal rounds: a leak grows in every round, warming up only in the first.</summary>
+    private static double SmallestGrowthMb(Action round)
+    {
+        var smallest = double.MaxValue;
+        for (var i = 0; i < 3; i++)
+        {
+            var before = PrivateBytes();
+            round();
+            smallest = Math.Min(smallest, (PrivateBytes() - before) / 1048576.0);
+        }
+        return smallest;
     }
 
     [Fact]
@@ -54,15 +71,16 @@ public class PdfFileTests : IClassFixture<FixtureFolder>
     {
         var path = _fx.File(F.Pages20);
         for (var i = 0; i < 50; i++) PdfFile.Open(path, out _)!.Dispose(); // warm up
-        var before = PrivateBytes();
-        for (var i = 0; i < 1000; i++)
+        var growthMb = SmallestGrowthMb(() =>
         {
-            using var pdf = PdfFile.Open(path, out _);
-            Assert.NotNull(pdf);
-        }
-        var growthMb = (PrivateBytes() - before) / 1048576.0;
+            for (var i = 0; i < 1000; i++)
+            {
+                using var pdf = PdfFile.Open(path, out _);
+                Assert.NotNull(pdf);
+            }
+        });
         Assert.Equal(0, PdfFile.OpenDocuments);
-        Assert.True(growthMb < 10, $"private memory grew {growthMb:0.0} MB over 1,000 open/close");
+        Assert.True(growthMb < 5, $"private memory grew {growthMb:0.0} MB in every round of 1,000 open/close");
     }
 
     [Fact]
@@ -70,11 +88,12 @@ public class PdfFileTests : IClassFixture<FixtureFolder>
     {
         using var pdf = PdfFile.Open(_fx.File(F.Numbered20), out _)!;
         for (var i = 0; i < 20; i++) pdf.RenderGray(i % 20, 300, 424);
-        var before = PrivateBytes();
-        for (var i = 0; i < 300; i++)
-            Assert.NotNull(pdf.RenderGray(i % 20, 300, 424));
-        var growthMb = (PrivateBytes() - before) / 1048576.0;
-        Assert.True(growthMb < 10, $"private memory grew {growthMb:0.0} MB over 300 renders");
+        var growthMb = SmallestGrowthMb(() =>
+        {
+            for (var i = 0; i < 300; i++)
+                Assert.NotNull(pdf.RenderGray(i % 20, 300, 424));
+        });
+        Assert.True(growthMb < 5, $"private memory grew {growthMb:0.0} MB in every round of 300 renders");
     }
 
     [Fact]

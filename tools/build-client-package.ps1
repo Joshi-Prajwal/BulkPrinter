@@ -36,7 +36,7 @@ $built = $manifest.gitCommit
 if ($manifest.gitWorkingTreeHadChanges) { Write-Host "WARNING: dist\ was built from a tree with uncommitted changes (-AllowDirty)." -ForegroundColor Yellow }
 $changed = @(git diff --name-only $built HEAD 2>$null)
 if ($LASTEXITCODE -ne 0) { Fail "Cannot compare the built commit $built with HEAD." }
-$program = @($changed | Where-Object { $_ -notmatch '^(docs/|release/|tools/|README|CHANGELOG|CLAUDE\.md|\.gitignore|\.gitattributes)' })
+$program = @($changed | Where-Object { $_ -notmatch '^(docs/|release/|tools/|tests/|screenshots/|\.github/|README|CHANGELOG|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CLAUDE\.md|\.gitignore|\.gitattributes)' })
 if ($program) { Fail "The program changed after dist\ was built ($($program -join ', ')). Run tools\build-release.ps1." }
 Write-Host "Release files: version $version, built from commit $($built.Substring(0, 7)); hashes match."
 
