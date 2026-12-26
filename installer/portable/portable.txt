@@ -1,0 +1,4 @@
+This file makes BulkPrinter portable.
+While it is next to BulkPrinter.exe, BulkPrinter keeps all its settings, saved settings, history, logs,
+reports and PDFs in the "Data" folder next to it, and nothing in your user profile or Documents.
+Delete this file to make BulkPrinter use your user profile and Documents instead.

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BulkPrinter setup EXE. Install / Close, progress, Finish (with Launch). No licence link, no options screen.
+     The MSI inside does the real work, so the EXE and the MSI install exactly the same thing. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <Bundle Name="BulkPrinter" Manufacturer="$(Manufacturer)" Version="$(Version)" UpgradeCode="$(BundleUpgradeCode)"
+          IconSourceFile="..\assets\BulkPrinter.ico" DisableModify="yes" Compressed="yes">
+    <BootstrapperApplication>
+      <!-- Our copy of WiX's HyperlinkLarge theme without the licence link and tick box (see the theme file). -->
+      <bal:WixStandardBootstrapperApplication Theme="none" ThemeFile="HyperlinkLargeTheme.xml" LocalizationFile="HyperlinkTheme.wxl"
+                                              LogoFile="..\assets\wix\bootstrapper-logo-64.png"
+                                              SuppressOptionsUI="yes" SuppressRepair="no" ShowVersion="yes"
+                                              LaunchTarget="[ProgramFiles64Folder]BulkPrinter\BulkPrinter.exe" />
+    </BootstrapperApplication>
+
+    <!-- Windows 10 version 1607 or newer, 64-bit (the MSI checks again). -->
+    <bal:Condition Message="BulkPrinter needs Windows 10 (version 1607 or newer) or Windows 11, 64-bit." Condition="VersionNT64" />
+
+    <Chain>
+      <MsiPackage Id="BulkPrinterMsi" SourceFile="$(MsiPath)" Compressed="yes" />
+    </Chain>
+  </Bundle>
+</Wix>

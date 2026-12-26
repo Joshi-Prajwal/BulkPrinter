@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Word, Excel and PowerPoint through late-bound COM (dynamic): no Office interop assemblies, no new package. -->
+    <ProjectReference Include="..\BulkPrinter.Core\BulkPrinter.Core.csproj" />
+  </ItemGroup>
+</Project>

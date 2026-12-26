@@ -1,0 +1,13 @@
+# Binary files: never change line endings (a PDF without NUL bytes near the start looks like text to git).
+*.pdf binary
+*.png binary
+*.bmp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.tif binary
+*.tiff binary
+*.ico binary
+*.msi binary
+*.exe binary
+*.zip binary

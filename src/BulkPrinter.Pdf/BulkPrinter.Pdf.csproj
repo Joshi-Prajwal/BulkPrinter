@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BulkPrinter.Core\BulkPrinter.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Native PDFium (BSD-3-Clause) built by bblanchon/pdfium-binaries; package Apache-2.0. Our own P/Invoke, no wrapper. -->
+    <PackageReference Include="bblanchon.PDFium.Win32" Version="159.0.8152" />
+  </ItemGroup>
+</Project>

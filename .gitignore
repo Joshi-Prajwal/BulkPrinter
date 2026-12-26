@@ -1,0 +1,16 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Generated test PDFs (tools: make-fixtures)
+tests/fixtures/generated/
+
+# Release output (tools/build-release.ps1)
+dist/
+
+# Old development pictures (kept only on the owner's PC, see docs/DECISIONS.md)
+docs/screenshots/

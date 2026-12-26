@@ -1,0 +1,63 @@
+MSI: BulkPrinter-0.9.0-x64.msi (51.5 MB)
+F2 MSI tables (read-only):
+  ok    ProductVersion = 0.9.0
+  ok    UpgradeCode = {AB9C3E9C-F29D-4BDB-9E8D-DDF259E3166E}
+  ok    ProductName = BulkPrinter
+  ok    Manufacturer = BulkPrinter
+  ok    ALLUSERS = 1 (per machine)
+  ok    ARPPRODUCTICON = BulkPrinter.ico
+  ok    ARPNOMODIFY = 1 (Repair and Uninstall only)
+  ok    MSIRMSHUTDOWN = 0 (Restart Manager asks; never forced)
+  ok    install folder = [ProgramFiles64Folder]\BulkPrinter
+        shortcut StartMenuShortcut: folder ProgramMenuFolder, name tmx2m3d2|BulkPrinter, icon BulkPrinter.ico
+        shortcut DesktopShortcut: folder DesktopFolder, name ccwfzdgy|BulkPrinter, icon BulkPrinter.ico
+  ok    Start menu shortcut "BulkPrinter"
+  ok    Desktop shortcut "BulkPrinter"
+        launch condition: NOT WIX_DOWNGRADE_DETECTED  ->  A newer version of BulkPrinter is already installed.
+        launch condition: Installed OR VersionNT64  ->  BulkPrinter needs 64-bit Windows 10 or Windows 11.
+        launch condition: Installed OR (BP_WINDOWSBUILD >= 14393)  ->  BulkPrinter needs Windows 10 (version 1607 or newer) or Windows 11. Please update Windows first.
+  ok    launch condition Windows 10 build 14393 or newer
+  ok    launch condition 64-bit
+        upgrade row: {AB9C3E9C-F29D-4BDB-9E8D-DDF259E3166E} |  | 0.9.0 | 513 | WIX_UPGRADE_DETECTED
+        upgrade row: {AB9C3E9C-F29D-4BDB-9E8D-DDF259E3166E} | 0.9.0 |  | 2 | WIX_DOWNGRADE_DETECTED
+  ok    downgrade is detected (refused with a message)
+  ok    downgrade message: A newer version of BulkPrinter is already installed.
+  ok    "Start BulkPrinter" tick box on by default
+  ok    platform (summary template) = x64;1033
+        File table: 272 files
+F3 administrative extraction (msiexec /a into %TEMP%; nothing is installed or registered):
+  ok    msiexec /a exit code 0
+  ok    all 249 published files are in the MSI 
+  ok    every file has the same SHA-256 as the publish folder 
+  ok    nothing extra is shipped 
+  ok    no .pdb, test, fixture or tool files
+  ok    notices and 22 licence texts present
+  ok    notices and licence texts are the current ones from the repository (23 of 23)
+        installed size: 141 MB in 272 files
+F4 native files and the DLLs they need that are not shipped next to them:
+        BulkPrinter.exe	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-locale-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,api-ms-win-crt-time-l1-1-0.dll,KERNEL32.dll,SHELL32.dll,USER32.dll
+        clrgc.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll
+        clrgcexp.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll
+        clrjit.dll	api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll
+        coreclr.dll	ADVAPI32.dll,api-ms-win-core-winrt-l1-1-0.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-environment-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,api-ms-win-crt-time-l1-1-0.dll,api-ms-win-crt-utility-l1-1-0.dll,KERNEL32.dll,ole32.dll,OLEAUT32.dll,USER32.dll,VERSION.dll
+        createdump.exe	api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-locale-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,api-ms-win-crt-time-l1-1-0.dll,dbghelp.dll,KERNEL32.dll,ntdll.dll,WS2_32.dll
+        D3DCompiler_47_cor3.dll	ADVAPI32.dll,KERNEL32.dll,RPCRT4.dll
+        hostfxr.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-locale-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,api-ms-win-crt-time-l1-1-0.dll,KERNEL32.dll
+        hostpolicy.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-filesystem-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-locale-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,api-ms-win-crt-time-l1-1-0.dll,KERNEL32.dll
+        Microsoft.DiaSymReader.Native.amd64.dll	ADVAPI32.dll,KERNEL32.dll,ole32.dll,OLEAUT32.dll,RPCRT4.dll
+        mscordaccore_amd64_amd64_10.0.1426.52326.dll	api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-environment-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll,ole32.dll,OLEAUT32.dll,USER32.dll
+        mscordaccore.dll	api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-environment-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll,ole32.dll,OLEAUT32.dll,USER32.dll
+        mscordbi.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll,ole32.dll,OLEAUT32.dll,USER32.dll
+        msquic.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,bcrypt.dll,CRYPT32.dll,IPHLPAPI.DLL,KERNEL32.dll,ntdll.dll,Secur32.dll,SspiCli.dll,WINMM.dll,WS2_32.dll
+        pdfium.dll	ADVAPI32.dll,GDI32.dll,KERNEL32.dll,USER32.dll
+        PenImc_cor3.dll	ADVAPI32.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll,ole32.dll,OLEAUT32.dll,RPCRT4.dll,SHELL32.dll,USER32.dll
+        PresentationNative_cor3.dll	api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,GDI32.dll,KERNEL32.dll,ntdll.dll,ole32.dll,OLEAUT32.dll,USER32.dll
+        System.IO.Compression.Native.dll	api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll
+        vcruntime140_cor3.dll	api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,KERNEL32.dll
+        wpfgfx_cor3.dll	ADVAPI32.dll,api-ms-win-crt-convert-l1-1-0.dll,api-ms-win-crt-heap-l1-1-0.dll,api-ms-win-crt-math-l1-1-0.dll,api-ms-win-crt-runtime-l1-1-0.dll,api-ms-win-crt-stdio-l1-1-0.dll,api-ms-win-crt-string-l1-1-0.dll,api-ms-win-crt-utility-l1-1-0.dll,GDI32.dll,KERNEL32.dll,ntdll.dll,ole32.dll,OLEAUT32.dll,USER32.dll,WindowsCodecs.dll,WINMM.dll
+  ok    no file needs the Visual C++ runtime from Windows 
+        other Windows DLLs needed: WindowsCodecs.dll
+F6 Microsoft Defender custom scan of dist\ (no settings changed):
+        exit code 0; Scan starting... / Scan finished. / Scanning D:\Projects\BulkPrinter\dist found no threats.
+
+All checks passed.

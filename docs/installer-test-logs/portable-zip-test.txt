@@ -1,0 +1,9 @@
+ZIP: BulkPrinter-0.9.0-portable-x64.zip -> C:\Users\user\AppData\Local\Temp\BulkPrinter\portable-0bb40c2e\BulkPrinter-0.9.0-portable-x64; top level: portable.txt, README.txt, THIRD-PARTY-NOTICES.md; licenses: 22 files
+SELFTEST: exit 0; ok=True; portable=True; data=C:\Users\user\AppData\Local\Temp\BulkPrinter\portable-0bb40c2e\BulkPrinter-0.9.0-portable-x64\Data; printers=3; office=Word,Excel,PowerPoint
+CONFIRM: Print 5 files (9 pages) on Microsoft Print to PDF, one side, colour, 1 copy? | The PDFs will be saved in C:\Users\user\AppData\Local\Temp\BulkPrinter\portable-0bb40c2e\BulkPrinter-0.9.0-portable-x64\Data\PDFs. | Print | Cancel
+SUMMARY: Done. 5 files printed.
+DATA FOLDER: logs, PDFs, Reports, history.jsonl, journal.last.jsonl, presets.json, printed-files.jsonl, settings.json
+PDFS IN Data\PDFs: 5; pages: 2,1,3,1,2
+REPORTS IN Data\Reports: 2
+LOG SAYS: 2026-11-13 13:10:06.506 INFO Portable mode: all data is kept in the Data folder next to BulkPrinter.exe.
+APPDATA AND DOCUMENTS UNTOUCHED: True 

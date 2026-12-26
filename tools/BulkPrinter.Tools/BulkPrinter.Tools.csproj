@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WPF imaging writes the test pictures (JPG, PNG, BMP, GIF, TIFF with EXIF orientation). -->
+    <UseWPF>true</UseWPF>
+    <!-- NU1510: the Pkcs pin below is redundant in this project only (see there). -->
+    <NoWarn>$(NoWarn);NU1510</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WPF projects leave System.IO out of the implicit usings; the tool code was written with it. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BulkPrinter.Core\BulkPrinter.Core.csproj" />
+    <ProjectReference Include="..\..\src\BulkPrinter.Printing\BulkPrinter.Printing.csproj" />
+    <ProjectReference Include="..\..\src\BulkPrinter.Convert\BulkPrinter.Convert.csproj" />
+    <ProjectReference Include="..\..\src\BulkPrinter.PdfWorker\BulkPrinter.PdfWorker.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <!-- MIT. Writes the .docx, .xlsx and .pptx test files (tools only, never shipped). -->
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+    <!-- Pins a fixed version of PDFsharp's dependency for the test projects that use this tool. In this project WPF already
+         has it (NU1510 says so), but the test projects without WPF need the pin. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
+  </ItemGroup>
+</Project>

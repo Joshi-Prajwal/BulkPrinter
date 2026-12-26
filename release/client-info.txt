@@ -1,0 +1,6 @@
+# BulkPrinter client package: who the client should contact for help.
+# Fill in the values after the = sign, then run tools\build-client-package.ps1 again.
+# Leave a value empty if there is none. Never put made-up details here.
+SupportName=
+SupportPhone=
+SupportEmail=

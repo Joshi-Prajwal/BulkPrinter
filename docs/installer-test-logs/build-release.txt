@@ -1,0 +1,211 @@
+BulkPrinter 0.9.0, WiX 5.0.2, .NET SDK 10.0.403
+
+== Clean
+
+== Restore and build (warnings as errors)
+  Determining projects to restore...
+  Restored D:\Projects\BulkPrinter\src\BulkPrinter.App\BulkPrinter.App.csproj (in 448 ms).
+  10 of 11 projects are up-to-date for restore.
+  BulkPrinter.Core -> D:\Projects\BulkPrinter\src\BulkPrinter.Core\bin\Debug\net10.0\BulkPrinter.Core.dll
+  BulkPrinter.Pdf -> D:\Projects\BulkPrinter\src\BulkPrinter.Pdf\bin\Debug\net10.0\BulkPrinter.Pdf.dll
+  BulkPrinter.Convert -> D:\Projects\BulkPrinter\src\BulkPrinter.Convert\bin\Debug\net10.0-windows\BulkPrinter.Convert.dll
+  BulkPrinter.Core.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Core.Tests\bin\Debug\net10.0-windows\BulkPrinter.Core.Tests.dll
+  BulkPrinter.Printing -> D:\Projects\BulkPrinter\src\BulkPrinter.Printing\bin\Debug\net10.0-windows\BulkPrinter.Printing.dll
+  BulkPrinter.Tools -> D:\Projects\BulkPrinter\tools\BulkPrinter.Tools\bin\Debug\net10.0-windows\BulkPrinter.Tools.dll
+  BulkPrinter.Convert.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Convert.Tests\bin\Debug\net10.0-windows\BulkPrinter.Convert.Tests.dll
+  BulkPrinter.Pdf.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Pdf.Tests\bin\Debug\net10.0-windows\BulkPrinter.Pdf.Tests.dll
+  BulkPrinter.Printing.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Printing.Tests\bin\Debug\net10.0-windows\BulkPrinter.Printing.Tests.dll
+  BulkPrinter.App -> D:\Projects\BulkPrinter\src\BulkPrinter.App\bin\Debug\net10.0-windows\BulkPrinter.dll
+  BulkPrinter.App.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.App.Tests\bin\Debug\net10.0-windows\BulkPrinter.App.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.88
+
+== Tests
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  BulkPrinter.Core -> D:\Projects\BulkPrinter\src\BulkPrinter.Core\bin\Debug\net10.0\BulkPrinter.Core.dll
+  BulkPrinter.Convert -> D:\Projects\BulkPrinter\src\BulkPrinter.Convert\bin\Debug\net10.0-windows\BulkPrinter.Convert.dll
+  BulkPrinter.Pdf -> D:\Projects\BulkPrinter\src\BulkPrinter.Pdf\bin\Debug\net10.0\BulkPrinter.Pdf.dll
+  BulkPrinter.Core.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Core.Tests\bin\Debug\net10.0-windows\BulkPrinter.Core.Tests.dll
+  BulkPrinter.Printing -> D:\Projects\BulkPrinter\src\BulkPrinter.Printing\bin\Debug\net10.0-windows\BulkPrinter.Printing.dll
+  BulkPrinter.Tools -> D:\Projects\BulkPrinter\tools\BulkPrinter.Tools\bin\Debug\net10.0-windows\BulkPrinter.Tools.dll
+  BulkPrinter.App -> D:\Projects\BulkPrinter\src\BulkPrinter.App\bin\Debug\net10.0-windows\BulkPrinter.dll
+  BulkPrinter.App.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.App.Tests\bin\Debug\net10.0-windows\BulkPrinter.App.Tests.dll
+  BulkPrinter.Pdf.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Pdf.Tests\bin\Debug\net10.0-windows\BulkPrinter.Pdf.Tests.dll
+  BulkPrinter.Convert.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Convert.Tests\bin\Debug\net10.0-windows\BulkPrinter.Convert.Tests.dll
+  BulkPrinter.Printing.Tests -> D:\Projects\BulkPrinter\tests\BulkPrinter.Printing.Tests\bin\Debug\net10.0-windows\BulkPrinter.Printing.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.53
+Test run for D:\Projects\BulkPrinter\tests\BulkPrinter.Core.Tests\bin\Debug\net10.0-windows\BulkPrinter.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for D:\Projects\BulkPrinter\tests\BulkPrinter.Printing.Tests\bin\Debug\net10.0-windows\BulkPrinter.Printing.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for D:\Projects\BulkPrinter\tests\BulkPrinter.Pdf.Tests\bin\Debug\net10.0-windows\BulkPrinter.Pdf.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for D:\Projects\BulkPrinter\tests\BulkPrinter.App.Tests\bin\Debug\net10.0-windows\BulkPrinter.App.Tests.dll (.NETCoreApp,Version=v10.0)
+Test run for D:\Projects\BulkPrinter\tests\BulkPrinter.Convert.Tests\bin\Debug\net10.0-windows\BulkPrinter.Convert.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.16]     BulkPrinter.Convert.Tests.RealOfficeTests.Stop_now_during_a_conversion_ends_our_office [SKIP]
+[xUnit.net 00:00:01.17]     BulkPrinter.Convert.Tests.RealOfficeTests.Too_long_ends_only_our_office_and_the_next_file_still_works [SKIP]
+[xUnit.net 00:00:01.18]     BulkPrinter.Convert.Tests.RealOfficeTests.A_word_the_user_has_open_is_never_used_and_never_closed [SKIP]
+[xUnit.net 00:00:01.18]     BulkPrinter.Convert.Tests.RealOfficeTests.Our_office_ends_when_bulkprinter_is_killed [SKIP]
+[xUnit.net 00:00:01.18]     BulkPrinter.Convert.Tests.RealOfficeTests.Every_kind_converts_and_bad_files_give_plain_outcomes [SKIP]
+[xUnit.net 00:00:01.18]     BulkPrinter.Convert.Tests.RealOfficeTests.Twenty_files_in_a_row_time_memory_and_no_office_left [SKIP]
+  Skipped BulkPrinter.Convert.Tests.RealOfficeTests.Stop_now_during_a_conversion_ends_our_office [1 ms]
+  Skipped BulkPrinter.Convert.Tests.RealOfficeTests.Too_long_ends_only_our_office_and_the_next_file_still_works [1 ms]
+  Skipped BulkPrinter.Convert.Tests.RealOfficeTests.A_word_the_user_has_open_is_never_used_and_never_closed [1 ms]
+  Skipped BulkPrinter.Convert.Tests.RealOfficeTests.Our_office_ends_when_bulkprinter_is_killed [1 ms]
+  Skipped BulkPrinter.Convert.Tests.RealOfficeTests.Every_kind_converts_and_bad_files_give_plain_outcomes [1 ms]
+  Skipped BulkPrinter.Convert.Tests.RealOfficeTests.Twenty_files_in_a_row_time_memory_and_no_office_left [1 ms]
+[xUnit.net 00:00:01.79]     BulkPrinter.Printing.Tests.RunnerSpoolerTests.Killed_mid_run_three_times_recovery_is_right_and_resume_prints_each_file_once [SKIP]
+[xUnit.net 00:00:01.84]     BulkPrinter.Printing.Tests.RunnerSpoolerTests.Printer_going_offline_mid_run_pauses_and_continue_finishes [SKIP]
+[xUnit.net 00:00:01.84]     BulkPrinter.Printing.Tests.RunnerSpoolerTests.Thirty_files_print_in_order_and_completely [SKIP]
+[xUnit.net 00:00:01.84]     BulkPrinter.Printing.Tests.QueueGateSpoolerTests.Reader_sees_the_queue_and_never_changes_it [SKIP]
+[xUnit.net 00:00:01.84]     BulkPrinter.Printing.Tests.QueueGateSpoolerTests.Real_queue_wait_sends_each_file_only_after_the_previous_job_left_the_queue [SKIP]
+  Skipped BulkPrinter.Printing.Tests.RunnerSpoolerTests.Killed_mid_run_three_times_recovery_is_right_and_resume_prints_each_file_once [1 ms]
+  Skipped BulkPrinter.Printing.Tests.RunnerSpoolerTests.Printer_going_offline_mid_run_pauses_and_continue_finishes [1 ms]
+  Skipped BulkPrinter.Printing.Tests.RunnerSpoolerTests.Thirty_files_print_in_order_and_completely [1 ms]
+  Skipped BulkPrinter.Printing.Tests.QueueGateSpoolerTests.Reader_sees_the_queue_and_never_changes_it [1 ms]
+  Skipped BulkPrinter.Printing.Tests.QueueGateSpoolerTests.Real_queue_wait_sends_each_file_only_after_the_previous_job_left_the_queue [1 ms]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Cancel_in_the_middle_aborts_the_job_and_leaves_no_output [SKIP]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Black_and_white_output_is_grey [SKIP]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Queue_is_empty_after_printing [SKIP]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Landscape_and_rotated_pages_come_out_wide [SKIP]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Bitmap_mode_prints_correctly_too [SKIP]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Mixed_a4_then_a3_keeps_each_paper_in_one_job [SKIP]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Five_page_a4_prints_completely [SKIP]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Cancel_in_the_middle_aborts_the_job_and_leaves_no_output [1 ms]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Black_and_white_output_is_grey [1 ms]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Queue_is_empty_after_printing [1 ms]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Landscape_and_rotated_pages_come_out_wide [1 ms]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Bitmap_mode_prints_correctly_too [1 ms]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Mixed_a4_then_a3_keeps_each_paper_in_one_job [1 ms]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Five_page_a4_prints_completely [1 ms]
+[xUnit.net 00:00:03.15]     BulkPrinter.Printing.Tests.SpoolerTests.Two_copies_give_two_collated_sets [SKIP]
+  Skipped BulkPrinter.Printing.Tests.SpoolerTests.Two_copies_give_two_collated_sets [1 ms]
+
+Passed!  - Failed:     0, Passed:     6, Skipped:     6, Total:    12, Duration: 2 s - BulkPrinter.Convert.Tests.dll (net10.0)
+[xUnit.net 00:00:04.17]     BulkPrinter.Printing.Tests.PictureSpoolerTests.Truncated_and_corrupt_pictures_are_not_sent_and_leave_no_output [SKIP]
+[xUnit.net 00:00:04.17]     BulkPrinter.Printing.Tests.PictureSpoolerTests.Black_and_white_pictures_come_out_grey [SKIP]
+[xUnit.net 00:00:04.17]     BulkPrinter.Printing.Tests.PictureSpoolerTests.A_fixed_paper_and_actual_size_are_used [SKIP]
+[xUnit.net 00:00:04.18]     BulkPrinter.Printing.Tests.PictureSpoolerTests.Every_test_picture_prints_with_the_right_pages_paper_and_placement [SKIP]
+  Skipped BulkPrinter.Printing.Tests.PictureSpoolerTests.Truncated_and_corrupt_pictures_are_not_sent_and_leave_no_output [1 ms]
+  Skipped BulkPrinter.Printing.Tests.PictureSpoolerTests.Black_and_white_pictures_come_out_grey [1 ms]
+  Skipped BulkPrinter.Printing.Tests.PictureSpoolerTests.A_fixed_paper_and_actual_size_are_used [1 ms]
+  Skipped BulkPrinter.Printing.Tests.PictureSpoolerTests.Every_test_picture_prints_with_the_right_pages_paper_and_placement [1 ms]
+[xUnit.net 00:00:04.18]     BulkPrinter.Printing.Tests.PictureSpoolerTests.Memory_stays_flat_over_100_pictures [SKIP]
+[xUnit.net 00:00:04.18]     BulkPrinter.Printing.Tests.PictureSpoolerTests.Copies_of_a_three_frame_tiff_repeat_all_frames [SKIP]
+  Skipped BulkPrinter.Printing.Tests.PictureSpoolerTests.Memory_stays_flat_over_100_pictures [1 ms]
+  Skipped BulkPrinter.Printing.Tests.PictureSpoolerTests.Copies_of_a_three_frame_tiff_repeat_all_frames [1 ms]
+
+Passed!  - Failed:     0, Passed:    39, Skipped:     0, Total:    39, Duration: 7 s - BulkPrinter.Pdf.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    76, Skipped:    19, Total:    95, Duration: 6 s - BulkPrinter.Printing.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    88, Skipped:     0, Total:    88, Duration: 8 s - BulkPrinter.App.Tests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:   391, Skipped:     0, Total:   391, Duration: 9 s - BulkPrinter.Core.Tests.dll (net10.0)
+Test run for D:\Projects\BulkPrinter\tests\BulkPrinter.Printing.Tests\bin\Debug\net10.0-windows\BulkPrinter.Printing.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.15]   Discovering: BulkPrinter.Printing.Tests
+[xUnit.net 00:00:00.34]   Discovered:  BulkPrinter.Printing.Tests
+[xUnit.net 00:00:00.44]   Starting:    BulkPrinter.Printing.Tests
+  Passed BulkPrinter.Printing.Tests.RunnerSpoolerTests.Killed_mid_run_three_times_recovery_is_right_and_resume_prints_each_file_once [1 m 52 s]
+  Passed BulkPrinter.Printing.Tests.RunnerSpoolerTests.Printer_going_offline_mid_run_pauses_and_continue_finishes [10 s]
+  Passed BulkPrinter.Printing.Tests.RunnerSpoolerTests.Thirty_files_print_in_order_and_completely [2 m 21 s]
+Note: could not remove C:\Users\user\AppData\Local\Temp\BulkPrinter.Tests\queue-499927ac: Could not find a part of the path 'C:\Users\user\AppData\Local\Temp\BulkPrinter.Tests\queue-499927ac'.
+  Passed BulkPrinter.Printing.Tests.QueueGateSpoolerTests.Reader_sees_the_queue_and_never_changes_it [17 ms]
+  Passed BulkPrinter.Printing.Tests.QueueGateSpoolerTests.Real_queue_wait_sends_each_file_only_after_the_previous_job_left_the_queue [20 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Cancel_in_the_middle_aborts_the_job_and_leaves_no_output [5 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Black_and_white_output_is_grey [3 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Queue_is_empty_after_printing [3 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Landscape_and_rotated_pages_come_out_wide [5 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Bitmap_mode_prints_correctly_too [20 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Mixed_a4_then_a3_keeps_each_paper_in_one_job [3 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Five_page_a4_prints_completely [3 s]
+  Passed BulkPrinter.Printing.Tests.SpoolerTests.Two_copies_give_two_collated_sets [1 m 6 s]
+  Passed BulkPrinter.Printing.Tests.PictureSpoolerTests.Truncated_and_corrupt_pictures_are_not_sent_and_leave_no_output [93 ms]
+  Passed BulkPrinter.Printing.Tests.PictureSpoolerTests.Black_and_white_pictures_come_out_grey [2 s]
+  Passed BulkPrinter.Printing.Tests.PictureSpoolerTests.A_fixed_paper_and_actual_size_are_used [2 s]
+  Passed BulkPrinter.Printing.Tests.PictureSpoolerTests.Every_test_picture_prints_with_the_right_pages_paper_and_placement [31 s]
+  Passed BulkPrinter.Printing.Tests.PictureSpoolerTests.Memory_stays_flat_over_100_pictures [4 m 52 s]
+[xUnit.net 00:12:12.16]   Finished:    BulkPrinter.Printing.Tests
+  Passed BulkPrinter.Printing.Tests.PictureSpoolerTests.Copies_of_a_three_frame_tiff_repeat_all_frames [4 s]
+
+Test Run Successful.
+Total tests: 19
+     Passed: 19
+ Total time: 12.2185 Minutes
+Build and tests passed.
+
+== Publish self-contained win-x64 (ReadyToRun, no single file, no trimming, no .pdb)
+  Determining projects to restore...
+  Restored D:\Projects\BulkPrinter\src\BulkPrinter.Core\BulkPrinter.Core.csproj (in 382 ms).
+  Restored D:\Projects\BulkPrinter\src\BulkPrinter.Convert\BulkPrinter.Convert.csproj (in 390 ms).
+  Restored D:\Projects\BulkPrinter\src\BulkPrinter.Pdf\BulkPrinter.Pdf.csproj (in 401 ms).
+  Restored D:\Projects\BulkPrinter\src\BulkPrinter.Printing\BulkPrinter.Printing.csproj (in 402 ms).
+  Restored D:\Projects\BulkPrinter\src\BulkPrinter.App\BulkPrinter.App.csproj (in 402 ms).
+  BulkPrinter.Core -> D:\Projects\BulkPrinter\src\BulkPrinter.Core\bin\Release\net10.0\BulkPrinter.Core.dll
+  BulkPrinter.Pdf -> D:\Projects\BulkPrinter\src\BulkPrinter.Pdf\bin\Release\net10.0\BulkPrinter.Pdf.dll
+  BulkPrinter.Convert -> D:\Projects\BulkPrinter\src\BulkPrinter.Convert\bin\Release\net10.0-windows\BulkPrinter.Convert.dll
+  BulkPrinter.Printing -> D:\Projects\BulkPrinter\src\BulkPrinter.Printing\bin\Release\net10.0-windows\BulkPrinter.Printing.dll
+  BulkPrinter.App -> D:\Projects\BulkPrinter\src\BulkPrinter.App\bin\Release\net10.0-windows\win-x64\BulkPrinter.dll
+  BulkPrinter.App -> D:\Projects\BulkPrinter\artifacts\publish\
+
+== Self-test of the published app (data in %TEMP%)
+Self-test passed.
+
+== MSI
+  Determining projects to restore...
+  Restored D:\Projects\BulkPrinter\installer\wix\BulkPrinter.wixproj (in 406 ms).
+  BulkPrinter -> D:\Projects\BulkPrinter\installer\wix\bin\Release\en-US\BulkPrinter-0.9.0-x64.msi
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:13.06
+
+== EXE setup (WiX Burn bundle around the same MSI)
+  Determining projects to restore...
+  Restored D:\Projects\BulkPrinter\installer\setup-exe\BulkPrinter.Setup.wixproj (in 385 ms).
+  BulkPrinter.Setup -> D:\Projects\BulkPrinter\installer\setup-exe\bin\Release\BulkPrinter-0.9.0-Setup.exe
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.40
+
+== Portable ZIP
+
+== Upgrade-test MSI (next patch version; for the Sandbox test only, not a release file)
+  Determining projects to restore...
+  Restored D:\Projects\BulkPrinter\installer\wix\BulkPrinter.wixproj (in 398 ms).
+  BulkPrinter -> D:\Projects\BulkPrinter\installer\wix\bin\Release\en-US\BulkPrinter-0.9.1-x64.msi
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:07.60
+
+== Hashes and manifest
+
+== Summary
+BulkPrinter-0.9.0-x64.msi                    51.5 MB
+BulkPrinter-0.9.0-Setup.exe                  51.6 MB
+BulkPrinter-0.9.0-portable-x64.zip           61.5 MB
+Installed size 140.9 MB; commit 405a3bd (with uncommitted changes); 947 s
+Not signed: Windows SmartScreen will show "Unknown publisher" when the setup is started (see docs/INSTALLING.md).
+Release files are in D:\Projects\BulkPrinter\dist

@@ -1,0 +1,8 @@
+<Project>
+  <!-- Generated once on 2026-11-13 (step 09). NEVER change these: they tie every future version to this one, so a
+       newer MSI or setup EXE replaces an older one instead of installing beside it. -->
+  <PropertyGroup>
+    <MsiUpgradeCode>{AB9C3E9C-F29D-4BDB-9E8D-DDF259E3166E}</MsiUpgradeCode>
+    <BundleUpgradeCode>{A7B53160-99DB-4D3E-ADB0-D39EAE886315}</BundleUpgradeCode>
+  </PropertyGroup>
+</Project>
