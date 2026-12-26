@@ -13,7 +13,7 @@ Claude Code: add one entry per finished step, newest at the top. Use this exact 
 
 ## GitHub: private upload of 0.9.0 (2026-12-26)
 - Changed: new README.md with the workflow in pictures, screenshots\ (13 pictures in workflow order, demo mode), docs\RESTORE.md (how to go back), ClientScreenshots.ps1 has -Theme, user name removed from two logs in docs\installer-test-logs, docs\screenshots left out, the "never push" rule replaced. No program code changed; the installers are the ones built on 2026-11-14 from commit b6046d0.
-- Verified (with the command or action used): `tools\run-tests.ps1 -Spooler -Office`: 0 warnings, 0 errors; 669 passed; spooler 19 of 19; Office 6 of 6. All 13 pictures looked at.
+- Verified (with the command or action used): `tools\run-tests.ps1 -Spooler -Office`: 0 warnings, 0 errors; 669 passed; spooler 19 of 19; Office 6 of 6. All 13 pictures looked at. A fresh clone from GitHub builds and passes the same 669 tests. Pre-release v0.9.0 published (private) with the MSI, setup EXE, portable ZIP and SHA256SUMS.txt; all three downloaded again and their SHA-256 match dist\.
 - NOT verified (needs a real printer, a real PC or a person): the same list as step 10 (real printers, a real install, Windows 10, Narrator).
 - Known problems: see docs\KNOWN-ISSUES.md. The installers are not signed. The support details in release\client-info.txt are empty.
 - Next step: the owner tests on a real printer and a second PC (docs\OWNER-ACCEPTANCE-TEST.md), then decides about the name and going public.
