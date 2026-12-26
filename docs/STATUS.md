@@ -13,6 +13,13 @@ Claude Code: add one entry per finished step, newest at the top. Use this exact 
 
 ---
 
+## 0.10.1: the name is BulkPrinter again (2026-12-26)
+- Changed: FolderToPaper is BulkPrinter again everywhere (program, installers, data folder, documents, pictures, GitHub project); the original icon file names and installer picture are back; README has direct links to the EXE, the MSI and the ZIP; 0.10.1 is a normal release so that GitHub shows it on the front page; 0.10.0 is a private draft.
+- Verified (with the command or action used): `tools\build-release.ps1` from commit 8386d1a: 0 warnings, 669 normal tests, licence check and self-test passed; 19 of 19 spooler tests and 6 of 6 Office tests from the same commit. `installer\tests\Verify-Release.ps1`: all checks passed, Defender found nothing; the other name is nowhere in the shipped files. `tools\ui\Step09.ps1`: the portable version printed 5 PDFs to files. All 13 pictures looked at.
+- NOT verified (needs a real printer, a real PC or a person): real printers, a real install, the upgrade from 0.9.0, uninstall, Windows 10, Narrator, network folders, Office older than 2024.
+- Known problems: see docs\KNOWN-ISSUES.md. The installers are not signed. Another free Windows program is also called BulkPrinter. The support details in release\client-info.txt are empty.
+- Next step: the owner tests on a real printer and a second PC (docs\OWNER-ACCEPTANCE-TEST.md).
+
 ## 0.10.0: new name, MIT licence, open source (2026-12-26)
 - Changed: BulkPrinter is now FolderToPaper everywhere (program, installers, data folder, environment variables, documents, pictures); MIT licence; CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, pull request template; GitHub Actions builds and tests every change; the changelog has all versions; the portable ZIP is written with forward slashes; the unused Inno Setup pictures are deleted. Two tests failed only on GitHub's slower computers and were made reliable: one counted the start of the work as cancelling time, one measured memory while other tests ran. No memory leak: 6,000 pages drawn, no growth.
 - Verified (with the command or action used): `tools\build-release.ps1 -Spooler -Office` from commit 70531fc: 0 warnings, 669 normal tests, 19 of 19 spooler tests, 6 of 6 Office tests, licence check and self-test passed. After it only tests, tools, pictures and documents changed. `installer\tests\Verify-Release.ps1`: all checks passed, Defender found nothing. `tools\ui\Step09.ps1`: the portable version printed 5 PDFs to files and touched nothing outside its folder. All 669 normal tests also pass on GitHub Actions. The memory test was shown to catch a leak of 40 KB per page. All 13 pictures looked at.
